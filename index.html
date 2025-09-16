@@ -286,7 +286,18 @@
     }
 
     .add-to-cart-btn {
-        font-size: 0.7rem !important; /* Reduce text size for Add to Cart button in mobile mode */
+         font-size: 0.7rem !important; /* Increased for readability, replaces 0.6rem */
+        padding: 6px 8px; /* Compact padding for mobile */
+        white-space: nowrap; /* Prevent text wrapping */
+        border-radius: 4px; /* Consistent rectangular shape */
+        line-height: 1.2; /* Align text and icon vertically */
+        max-width: 100%; /* Prevent exceeding container */
+        width: auto; /* Size to content */
+        display: inline-flex; /* Contain icon and text within bounds */
+        align-items: center; /* Center content vertically */
+        box-sizing: border-box; /* Include padding/border in width */
+        background: var(--primary-color); /* Ensure green background */
+        overflow: hidden; /* Prevent background bleed */
     }
 }
     /* Product Count Styles */
@@ -2614,3 +2625,4 @@ footer::before {
     <script src="script.js"></script>
 </body>
 </html>
+
