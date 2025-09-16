@@ -1,0 +1,2616 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GreenLeaf - Premium Plant Store</title>
+    <link rel="stylesheet" href="style.css">
+   <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans&display=swap" rel="stylesheet">
+
+    <title>Plant E-commerce</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+</head>
+<body>
+    <style>
+         :root {
+        --primary-color: #4CAF50;
+        --secondary-color: #FFD700;
+        --dark-bg: #121212;
+        --card-bg: #1e1e1e;
+        --text-light: #f5f5f5;
+        --text-muted: #aaaaaa;
+    }
+    
+    body {
+        background-color: var(--dark-bg);
+        color: var(--text-light);
+        font-family: 'Poppins', sans-serif;
+    }
+
+    /* Hero Section Styling */
+.hero {
+    background: linear-gradient(135deg, #e8f5e9 0%, #c8e6c9 100%);
+    padding: 60px 20px;
+    text-align: center;
+    border-radius: 12px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+    margin: 20px 0;
+    transition: transform 0.3s ease-in-out;
+}
+
+.hero:hover {
+    transform: translateY(-5px);
+}
+
+.hero h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.5rem;
+    color: #2e7d32;
+    margin-bottom: 15px;
+    letter-spacing: 1px;
+}
+
+.hero p {
+    font-family: 'Lato', sans-serif;
+    font-size: 1.2rem;
+    color: #4a4a4a;
+    max-width: 600px;
+    margin: 0 auto;
+    line-height: 1.6;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .hero h2 {
+        font-size: 2rem;
+    }
+
+    .hero p {
+        font-size: 1rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .hero {
+        padding: 40px 15px;
+    }
+
+    .hero h2 {
+        font-size: 1.8rem;
+    }
+
+    .hero p {
+        font-size: 0.9rem;
+    }
+}
+
+/* Container Styling */
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 15px;
+}
+
+/* Main Styling */
+.main {
+    background-color: #f5f5f5;
+    padding: 40px 0;
+}
+
+/* Products Section Styling */
+/* Products Section Styling */
+.products {
+    padding: 40px 15px;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+/* CSS for "Featured Plants" title */
+.products > h3 {
+    text-align: center;
+    font-size: 1.8rem;
+    margin-bottom: 25px;
+    color: #2e7d32; /* Green color */
+    font-family: Cambria, Cochin, Georgia, Times, 'Times New Roman', serif;
+    font-weight: 600;
+}
+
+/* CSS for "Browse by Category" title */
+.filters-section .filters-title {
+    text-align: center;
+    font-size: 1.3rem; /* Slightly smaller for distinction */
+    margin-bottom: 20px; /* Adjusted margin */
+    color: #000000; 
+    font-family: Cambria, Cochin, Georgia, Times, 'Times New Roman', serif;
+    font-weight: 600; 
+}
+
+.products-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+}
+
+/* Hide filtered-out items without disrupting the grid */
+.product-card.hidden {
+    visibility: hidden;
+    height: 0;
+    margin: 0;
+    overflow: hidden;
+}
+
+.product-card {
+    background: var(--card-bg);
+    border-radius: 12px;
+    overflow: hidden;
+    transition: all 0.4s ease;
+    margin-bottom: 30px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+    height: 100%;
+}
+
+.product-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 15px 30px rgba(0, 0, 0, 0.4), 0 0 15px rgba(76, 175, 80, 0.3);
+}
+
+.product-image {
+    position: relative;
+    width: 100%;
+    padding-top: 75%; /* Aspect ratio of 4:3, adjust as needed (e.g., 100% for 1:1, 56.25% for 16:9) */
+    overflow: hidden;
+}
+
+.product-image img {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover; /* Use cover to fill width, may crop top/bottom */
+    object-position: center; /* Center the image to avoid awkward cropping */
+    transition: transform 0.7s ease;
+}
+
+.product-card:hover .product-image img {
+    transform: scale(1.1);
+}
+
+.product-badge {
+    position: absolute;
+    top: 15px;
+    right: 15px;
+    background: var(--primary-color);
+    color: white;
+    padding: 5px 12px;
+    border-radius: 20px;
+    font-size: 0.8rem;
+    font-weight: 500;
+}
+
+.product-info {
+    padding: 20px;
+}
+
+.product-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.4rem;
+    margin-bottom: 10px;
+    color: var(--text-light);
+}
+
+.product-description {
+    color: var(--text-muted);
+    margin-bottom: 15px;
+    font-size: 0.9rem;
+    line-height: 1.5;
+}
+
+.product-meta {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 20px;
+}
+
+.product-price {
+    font-weight: 600;
+    font-size: 1.2rem;
+    color: var(--secondary-color);
+    display: flex; /* Display prices inline */
+    align-items: center;
+    gap: 8px; /* Space between original and discounted prices */
+}
+
+.product-price .original-price {
+    text-decoration: line-through; /* Optional: strike through original price */
+    color: var(--text-muted); /* Optional: muted color for original price */
+}
+
+.product-price .discounted-price {
+    color: var(--secondary-color); /* Keep discounted price prominent */
+}
+
+.product-actions {
+    display: flex;
+    gap: 10px;
+}
+
+.btn-add-cart {
+    background: var(--primary-color);
+    color: white;
+    border: none;
+    padding: 8px 15px;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+
+.btn-add-cart:hover {
+    background: #3e8e41;
+    transform: scale(1.05);
+}
+
+.btn-wishlist {
+    background: transparent;
+    border: 1px solid var(--text-muted);
+    color: var(--text-muted);
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.btn-wishlist:hover {
+    color: #e74c3c;
+    border-color: #e74c3c;
+}
+
+/* Responsive adjustments for mobile */
+@media (max-width: 768px) {
+    .products-grid {
+        grid-template-columns: 1fr; /* Single column on mobile */
+    }
+
+    .product-image {
+        padding-top: 100%; /* Square aspect ratio for mobile */
+    }
+
+    .add-to-cart-btn {
+        font-size: 0.7rem !important; /* Reduce text size for Add to Cart button in mobile mode */
+    }
+}
+    /* Product Count Styles */
+    .product-count {
+        text-align: center;
+        margin-top: 15px;
+        font-size: 1rem;
+        color: #ffffff;
+        font-weight: 500;
+        font-family: Arial, 'Noto Sans', sans-serif;
+    }
+
+    /* Filter Section Styles */
+    .filters-section {
+        margin-bottom: 40px;
+        background-color: white;
+        padding: 20px;
+        border-radius: 10px;
+        box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+    }
+
+    .filters-title {
+        text-align: center;
+        font-size: 1.5rem;
+        color: #2c3e50;
+        margin-bottom: 1.5rem;
+        font-weight: 600;
+    }
+
+    .filter-buttons {
+        display: flex;
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 0.8rem;
+    }
+
+    .filter-btn {
+        padding: 0.8rem 1.5rem;
+        background-color: white;
+        border: 2px solid #28a745;
+        color: #28a745;
+        border-radius: 50px;
+        font-weight: 600;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        font-size: 0.95rem;
+    }
+
+    .filter-btn:hover {
+        background-color: #f1fff4;
+        transform: translateY(-2px);
+        box-shadow: 0 4px 8px rgba(40, 167, 69, 0.2);
+    }
+
+    .filter-btn.active {
+        background-color: #28a745;
+        color: white;
+    }
+
+    .filter-btn.active:hover {
+        background-color: #218838;
+        border-color: #218838;
+        transform: translateY(-2px);
+        box-shadow: 0 4px 8px rgba(40, 167, 69, 0.3);
+    }
+
+    /* Pagination Controls Container */
+    .pagination-controls {
+        position: relative;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        width: 100%;
+        max-width: 1200px;
+        margin: 0 auto;
+    }
+
+    /* Pagination Styles */
+    .pagination {
+        display: flex;
+        justify-content: center;
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        white-space: nowrap;
+        padding: 12px 16px;
+        width: 100%;
+        box-sizing: border-box;
+        scroll-behavior: smooth;
+        -webkit-overflow-scrolling: touch;
+        position: relative;
+        background: linear-gradient(to right, rgba(255, 255, 255, 0.1), rgba(255, 255, 255, 0));
+    }
+
+    /* Visual scroll indicator (shadow on right) */
+    .pagination::after {
+        content: '';
+        position: absolute;
+        top: 0;
+        right: 0;
+        width: 20px;
+        height: 100%;
+        background: linear-gradient(to left, rgba(0, 0, 0, 0.15), transparent);
+        pointer-events: none;
+    }
+
+    /* Scroll Buttons Container */
+    .scroll-buttons {
+        display: flex;
+        justify-content: center;
+        gap: 12px;
+        margin-top: 8px;
+        width: 100%;
+    }
+
+    /* Scroll Buttons */
+    .scroll-btn {
+        background-color: #28a745;
+        color: white;
+        border: none;
+        padding: 10px;
+        border-radius: 50%;
+        width: 40px;
+        height: 40px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+        transition: all 0.3s ease, transform 0.2s ease-in-out;
+        box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+    }
+
+    .scroll-btn:hover {
+        background-color: #218838;
+        transform: scale(1.15) rotate(5deg);
+        box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+    }
+
+    .scroll-btn:active {
+        transform: scale(0.95);
+        box-shadow: 0 1px 4px rgba(0, 0, 0, 0.2);
+    }
+
+    .scroll-btn i {
+        font-size: 1.1rem;
+    }
+
+    /* Hide scrollbar for cleaner look */
+    .pagination::-webkit-scrollbar {
+        display: none;
+    }
+
+    .pagination {
+        -ms-overflow-style: none;
+        scrollbar-width: none;
+    }
+
+    /* Page Buttons */
+    .page-btn {
+        padding: 10px 15px;
+        background-color: white;
+        border: 2px solid #28a745;
+        color: #28a745;
+        border-radius: 50px;
+        font-weight: 600;
+        cursor: pointer;
+        transition: all 0.3s ease;
+    }
+
+    .page-btn:hover {
+        background-color: #f1fff4;
+        transform: translateY(-2px);
+        box-shadow: 0 4px 8px rgba(40, 167, 69, 0.2);
+    }
+
+    .page-btn.active {
+        background-color: #28a745;
+        color: white;
+    }
+
+    /* Header Styles */
+    .header {
+        background: linear-gradient(135deg, #2d5a3d, #4a7c3b);
+        color: white;
+        padding: 1rem 0;
+        position: sticky;
+        top: 0;
+        z-index: 1000;
+        box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+    }
+
+    .header .container {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+    }
+
+    .logo {
+        font-size: 1.8rem;
+        font-weight: bold;
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+    }
+
+    .logo i {
+        color: #90EE90;
+    }
+
+    /* Navigation Icons */
+    .nav-icons {
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+    }
+
+    /* Wishlist Icon */
+    .wishlist-icon {
+        position: relative;
+        background: rgba(255, 255, 255, 0.2);
+        border-radius: 50px;
+        padding: 12px 16px;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        border: 2px solid transparent;
+    }
+
+    .wishlist-icon:hover {
+        background: rgba(255, 255, 255, 0.3);
+        border-color: #ff6b8a;
+        transform: translateY(-2px);
+    }
+
+    .wishlist-icon i {
+        font-size: 1.2rem;
+        color: #ff6b8a;
+    }
+
+    .wishlist-count {
+        position: absolute;
+        top: -8px;
+        right: -8px;
+        background: #ff6b8a;
+        color: white;
+        border-radius: 50%;
+        width: 24px;
+        height: 24px;
+        display: none;
+        align-items: center;
+        justify-content: center;
+        font-size: 0.8rem;
+        font-weight: bold;
+    }
+
+    /* Cart Icon */
+    .cart-icon {
+        position: relative;
+        background: rgba(255, 255, 255, 0.2);
+        border-radius: 50px;
+        padding: 12px 16px;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        border: 2px solid transparent;
+    }
+
+    .cart-icon:hover {
+        background: rgba(255, 255, 255, 0.3);
+        border-color: #90EE90;
+        transform: translateY(-2px);
+    }
+
+    .cart-icon i {
+        font-size: 1.2rem;
+    }
+
+    .cart-count {
+        position: absolute;
+        top: -8px;
+        right: -8px;
+        background: #ff4757;
+        color: white;
+        border-radius: 50%;
+        width: 24px;
+        height: 24px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 0.8rem;
+        font-weight: bold;
+    }
+
+    /* Hamburger Menu */
+    .hamburger-menu {
+        background: rgba(255, 255, 255, 0.2);
+        border-radius: 50px;
+        padding: 12px 16px;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        border: 2px solid transparent;
+    }
+
+    .hamburger-menu:hover {
+        background: rgba(255, 255, 255, 0.3);
+        border-color: #90EE90;
+        transform: translateY(-2px);
+    }
+
+    .hamburger-menu i {
+        font-size: 1.2rem;
+    }
+
+    /* Product Actions */
+    .product-actions {
+        display: flex;
+        gap: 0.5rem;
+        align-items: center;
+    }
+
+    .wishlist-btn {
+        background: rgba(255, 107, 138, 0.1);
+        color: #ff6b8a;
+        border: 2px solid #ff6b8a;
+        border-radius: 8px;
+        padding: 12px;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        min-width: 48px;
+    }
+
+    .wishlist-btn:hover {
+        background: #ff6b8a;
+        color: white;
+        transform: translateY(-2px);
+        box-shadow: 0 4px 15px rgba(255, 107, 138, 0.3);
+    }
+
+    .wishlist-btn.active {
+        background: #ff6b8a;
+        color: white;
+    }
+
+    .add-to-cart-btn {
+        flex: 1;
+        background: linear-gradient(135deg, #4a7c3b, #2d5a3d);
+        color: white;
+        border: none;
+        padding: 12px 24px;
+        border-radius: 8px;
+        font-size: 1rem;
+        font-weight: 600;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 0.5rem;
+    }
+
+    .add-to-cart-btn:hover {
+        background: linear-gradient(135deg, #2d5a3d, #1a3d27);
+        transform: translateY(-2px);
+        box-shadow: 0 4px 15px rgba(45, 90, 61, 0.3);
+    }
+
+    /* Full Screen Hamburger Menu */
+    .hamburger-overlay {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: rgba(0, 0, 0, 0.95);
+        z-index: 3000;
+        opacity: 0;
+        visibility: hidden;
+        transition: all 0.5s ease;
+    }
+
+    .hamburger-overlay.active {
+        opacity: 1;
+        visibility: visible;
+    }
+
+    .close-hamburger {
+        position: absolute;
+        top: 30px;
+        right: 30px;
+        background: none;
+        border: none;
+        color: white;
+        font-size: 2rem;
+        cursor: pointer;
+        z-index: 3001;
+        padding: 10px;
+        transition: all 0.3s ease;
+    }
+
+    .close-hamburger:hover {
+        color: #90EE90;
+        transform: scale(1.1);
+    }
+
+    .fullscreen-menu {
+        display: flex;
+        flex-direction: column;
+        height: 100%;
+        justify-content: center;
+    }
+
+    .menu-strip {
+        height: 20%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        transform: translateX(-100%);
+        opacity: 0;
+        transition: all 0.6s ease;
+        position: relative;
+        overflow: hidden;
+    }
+
+    .menu-strip.animate {
+        transform: translateX(0);
+        opacity: 1;
+    }
+
+    /* Colorful Strip Backgrounds */
+    .strip-1 {
+        background: linear-gradient(135deg, #6B7280, #9CA3AF);
+    }
+
+    .strip-2 {
+        background: linear-gradient(135deg, #DC2626, #EF4444);
+    }
+
+    .strip-3 {
+        background: linear-gradient(135deg, #4338CA, #6366F1);
+    }
+
+    .strip-4 {
+        background: linear-gradient(135deg, #059669, #10B981);
+    }
+
+    .strip-5 {
+        background: linear-gradient(135deg, #92400E, #D97706);
+    }
+
+    .menu-link {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 1.5rem;
+        color: white;
+        text-decoration: none;
+        font-size: 2.5rem;
+        font-weight: 600;
+        letter-spacing: 3px;
+        transition: all 0.3s ease;
+        padding: 2rem;
+        width: 100%;
+        height: 100%;
+    }
+
+    .menu-link:hover {
+        background: rgba(255, 255, 255, 0.1);
+        transform: scale(1.05);
+    }
+
+    .menu-link i {
+        font-size: 2rem;
+        margin-right: 1rem;
+    }
+
+    .menu-link span {
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    /* Wishlist Modal */
+    .wishlist-modal {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: rgba(0, 0, 0, 0.5);
+        display: none;
+        z-index: 2000;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .wishlist-modal.active {
+        display: flex;
+    }
+
+    .wishlist-modal-content {
+        background: white;
+        border-radius: 12px;
+        width: 90%;
+        max-width: 600px;
+        max-height: 90vh;
+        overflow-y: auto;
+        animation: modalSlideIn 0.3s ease;
+    }
+
+    .wishlist-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 1.5rem;
+        border-bottom: 1px solid #e9ecef;
+        background: #f8f9fa;
+        border-radius: 12px 12px 0 0;
+    }
+
+    .wishlist-header h3 {
+        color: #ff6b8a;
+        font-size: 1.5rem;
+    }
+
+    .close-wishlist {
+        background: none;
+        border: none;
+        font-size: 1.5rem;
+        cursor: pointer;
+        color: #6c757d;
+        transition: color 0.3s ease;
+        padding: 5px;
+    }
+
+    .close-wishlist:hover {
+        color: #ff6b8a;
+    }
+
+    .wishlist-body {
+        padding: 1.5rem;
+    }
+
+    .wishlist-items {
+        margin-bottom: 1rem;
+    }
+
+    .wishlist-item {
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+        padding: 1rem 0;
+        border-bottom: 1px solid #e9ecef;
+    }
+
+    .wishlist-item:last-child {
+        border-bottom: none;
+    }
+
+    .wishlist-item-image {
+        width: 60px;
+        height: 60px;
+        border-radius: 8px;
+        overflow: hidden;
+    }
+
+    .wishlist-item-image img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+    }
+
+    .wishlist-item-info {
+        flex: 1;
+    }
+
+    .wishlist-item-name {
+        font-weight: 600;
+        color: #2d5a3d;
+        margin-bottom: 0.25rem;
+    }
+
+    .wishlist-item-price {
+        color: #4a7c3b;
+        font-weight: bold;
+    }
+
+    .wishlist-item-actions {
+        display: flex;
+        gap: 0.5rem;
+    }
+
+    .move-to-cart {
+        background: linear-gradient(135deg, #4a7c3b, #2d5a3d);
+        color: white;
+        border: none;
+        border-radius: 6px;
+        padding: 8px 12px;
+        font-size: 0.9rem;
+        cursor: pointer;
+        transition: all 0.3s ease;
+    }
+
+    .move-to-cart:hover {
+        background: linear-gradient(135deg, #2d5a3d, #1a3d27);
+        transform: translateY(-1px);
+    }
+
+    .remove-wishlist-item {
+        background: #dc3545;
+        color: white;
+        border: none;
+        border-radius: 50%;
+        width: 30px;
+        height: 30px;
+        cursor: pointer;
+        transition: all 0.3s ease;
+    }
+
+    .remove-wishlist-item:hover {
+        background: #c82333;
+        transform: scale(1.1);
+    }
+
+    /* Cart Modal */
+    .cart-modal {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: rgba(0, 0, 0, 0.5);
+        display: none;
+        z-index: 2000;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .cart-modal.active {
+        display: flex;
+    }
+
+    .cart-modal-content {
+        background: white;
+        border-radius: 12px;
+        width: 90%;
+        max-width: 600px;
+        max-height: 90vh;
+        overflow-y: auto;
+        animation: modalSlideIn 0.3s ease;
+    }
+
+    @keyframes modalSlideIn {
+        from {
+            opacity: 0;
+            transform: translateY(-50px) scale(0.9);
+        }
+        to {
+            opacity: 1;
+            transform: translateY(0) scale(1);
+        }
+    }
+
+    .cart-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 1.5rem;
+        border-bottom: 1px solid #e9ecef;
+        background: #f8f9fa;
+        border-radius: 12px 12px 0 0;
+    }
+
+    .cart-header h3 {
+        color: #2d5a3d;
+        font-size: 1.5rem;
+    }
+
+    .close-cart {
+        background: none;
+        border: none;
+        font-size: 1.5rem;
+        cursor: pointer;
+        color: #6c757d;
+        transition: color 0.3s ease;
+        padding: 5px;
+    }
+
+    .close-cart:hover {
+        color: #dc3545;
+    }
+
+    .cart-body {
+        padding: 1.5rem;
+    }
+
+    /* Cart Items */
+    .cart-items {
+        margin-bottom: 2rem;
+    }
+
+    .cart-item {
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+        padding: 1rem 0;
+        border-bottom: 1px solid #e9ecef;
+    }
+
+    .cart-item:last-child {
+        border-bottom: none;
+    }
+
+    .cart-item-image {
+        width: 60px;
+        height: 60px;
+        border-radius: 8px;
+        overflow: hidden;
+    }
+
+    .cart-item-image img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+    }
+
+    .cart-item-info {
+        flex: 1;
+    }
+
+    .cart-item-name {
+        font-weight: 600;
+        color: #2d5a3d;
+        margin-bottom: 0.25rem;
+    }
+
+    .cart-item-price {
+        color: #4a7c3b;
+        font-weight: bold;
+    }
+
+    .remove-item {
+        background: #dc3545;
+        color: white;
+        border: none;
+        border-radius: 50%;
+        width: 30px;
+        height: 30px;
+        cursor: pointer;
+        transition: all 0.3s ease;
+    }
+
+    .remove-item:hover {
+        background: #c82333;
+        transform: scale(1.1);
+    }
+
+    /* Cart Total */
+    .cart-total {
+        border-top: 2px solid #4a7c3b;
+        padding-top: 1rem;
+        margin-bottom: 2rem;
+    }
+
+    .total-row {
+        display: flex;
+        justify-content: flex-end;
+        font-size: 1.5rem;
+        font-weight: bold;
+        color: #2d5a3d;
+    }
+
+    /* Customer Form */
+    .customer-form {
+        border-top: 1px solid #e9ecef;
+        padding-top: 2rem;
+    }
+
+    .customer-form h4 {
+        color: #2d5a3d;
+        margin-bottom: 1.5rem;
+        font-size: 1.3rem;
+    }
+
+    .form-group {
+        margin-bottom: 1.5rem;
+    }
+
+    .form-group label {
+        display: block;
+        margin-bottom: 0.5rem;
+        color: #2d5a3d;
+        font-weight: 600;
+    }
+
+    .form-group input,
+    .form-group textarea {
+        width: 100%;
+        padding: 12px;
+        border: 2px solid #e9ecef;
+        border-radius: 8px;
+        font-size: 1rem;
+        transition: border-color 0.3s ease;
+    }
+
+    .form-group input:focus,
+    .form-group textarea:focus {
+        outline: none;
+        border-color: #4a7c3b;
+    }
+
+    .place-order-btn {
+        width: 100%;
+        background: linear-gradient(135deg, #4a7c3b, #2d5a3d);
+        color: white;
+        border: none;
+        padding: 15px 24px;
+        border-radius: 8px;
+        font-size: 1.1rem;
+        font-weight: 600;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 0.5rem;
+    }
+
+    .place-order-btn:hover {
+        background: linear-gradient(135deg, #2d5a3d, #1a3d27);
+        transform: translateY(-2px);
+        box-shadow: 0 4px 15px rgba(45, 90, 61, 0.3);
+    }
+
+    .place-order-btn:disabled {
+        background: #6c757d;
+        cursor: not-allowed;
+        transform: none;
+        box-shadow: none;
+    }
+
+    /* Loading Overlay */
+    .loading-overlay {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: rgba(0, 0, 0, 0.7);
+        display: none;
+        align-items: center;
+        justify-content: center;
+        z-index: 3000;
+    }
+
+    .loading-overlay.active {
+        display: flex;
+    }
+
+    .loading-spinner {
+        background: white;
+        padding: 2rem;
+        border-radius: 12px;
+        text-align: center;
+        color: #2d5a3d;
+    }
+
+    .loading-spinner i {
+        font-size: 2rem;
+        margin-bottom: 1rem;
+        color: #4a7c3b;
+    }
+
+    /* Success Message */
+    .success-message {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: rgba(0, 0, 0, 0.5);
+        display: none;
+        align-items: center;
+        justify-content: center;
+        z-index: 3000;
+    }
+
+    .success-message.active {
+        display: flex;
+    }
+
+    .success-content {
+        background: white;
+        padding: 3rem;
+        border-radius: 12px;
+        text-align: center;
+        max-width: 400px;
+        width: 90%;
+    }
+
+    .success-content i {
+        font-size: 3rem;
+        color: #28a745;
+        margin-bottom: 1rem;
+    }
+
+    .success-content h3 {
+        color: #2d5a3d;
+        margin-bottom: 1rem;
+        font-size: 1.5rem;
+    }
+
+    .success-content p {
+        color: #6c757d;
+        margin-bottom: 2rem;
+    }
+
+    .close-success {
+        background: linear-gradient(135deg, #4a7c3b, #2d5a3d);
+        color: white;
+        border: none;
+        padding: 12px 24px;
+        border-radius: 8px;
+        font-size: 1rem;
+        font-weight: 600;
+        cursor: pointer;
+        transition: all 0.3s ease;
+    }
+
+    .close-success:hover {
+        background: linear-gradient(135deg, #2d5a3d, #1a3d27);
+        transform: translateY(-2px);
+    }
+
+    /* Payment Instructions Styles */
+    .payment-instructions {
+        background: linear-gradient(135deg, #f8f9fa, #e9ecef);
+        border: 2px solid #28a745;
+        border-radius: 12px;
+        padding: 20px;
+        margin: 20px 0;
+        box-shadow: 0 4px 15px rgba(40, 167, 69, 0.1);
+    }
+
+    .payment-instructions h4 {
+        color: #28a745;
+        font-size: 1.2rem;
+        margin-bottom: 15px;
+        text-align: center;
+        font-weight: 600;
+    }
+
+    .payment-details p {
+        margin-bottom: 12px;
+        color: #495057;
+        line-height: 1.5;
+    }
+
+    .payment-number {
+        background: #28a745;
+        color: white;
+        padding: 12px 16px;
+        border-radius: 8px;
+        text-align: center;
+        margin: 15px 0;
+        font-size: 1.1rem;
+        box-shadow: 0 2px 8px rgba(40, 167, 69, 0.3);
+    }
+
+    .contact-methods {
+        margin: 15px 0;
+    }
+
+    .contact-item {
+        display: flex;
+        align-items: center;
+        margin-bottom: 10px;
+        padding: 8px 12px;
+        background: white;
+        border-radius: 6px;
+        border-left: 4px solid #28a745;
+        box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+    }
+
+    .contact-icon {
+        font-size: 1.2rem;
+        margin-right: 10px;
+        width: 24px;
+        text-align: center;
+    }
+
+    .contact-text {
+        color: #495057;
+        font-size: 0.95rem;
+    }
+
+    .verification-note {
+        background: #d4edda;
+        border: 1px solid #c3e6cb;
+        border-radius: 8px;
+        padding: 12px 16px;
+        margin-top: 15px;
+        display: flex;
+        align-items: center;
+        color: #155724;
+    }
+
+    .check-icon {
+        font-size: 1.1rem;
+        margin-right: 8px;
+    }
+
+    /* Cart and Wishlist Note Styling */
+    .cart-note,
+    .wishlist-note {
+        background: linear-gradient(135deg, #e3f2fd 0%, #f3e5f5 100%);
+        border: 1px solid #2196f3;
+        border-radius: 8px;
+        padding: 12px 16px;
+        margin: 15px 0;
+        display: flex;
+        align-items: flex-start;
+        gap: 10px;
+        box-shadow: 0 2px 8px rgba(33, 150, 243, 0.1);
+    }
+
+    .note-icon {
+        font-size: 1.2rem;
+        margin-top: 2px;
+        flex-shrink: 0;
+    }
+
+    .note-text {
+        font-size: 0.9rem;
+        color: #1565c0;
+        line-height: 1.4;
+        flex: 1;
+    }
+
+    .note-text strong {
+        color: #0d47a1;
+        font-weight: 600;
+    }
+
+    /* Empty States */
+    .empty-cart, .empty-wishlist {
+        text-align: center;
+        padding: 3rem 1rem;
+        color: #6c757d;
+    }
+
+    .empty-cart i, .empty-wishlist i {
+        font-size: 3rem;
+        margin-bottom: 1rem;
+        color: #dee2e6;
+    }
+
+    .empty-wishlist i {
+        color: #ff6b8a;
+    }
+
+    .empty-cart h4, .empty-wishlist h4 {
+        margin-bottom: 0.5rem;
+        color: #495057;
+    }
+
+    /* Responsive Design */
+    @media (max-width: 768px) {
+        .products-grid {
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+        }
+
+        .product-card.hidden {
+            visibility: hidden;
+            height: 0;
+            margin: 0;
+            overflow: hidden;
+        }
+
+        .product-card {
+            border-radius: 10px;
+            box-shadow: 0 3px 8px rgba(0, 0, 0, 0.1);
+            margin: 0;
+        }
+
+        .product-img-container {
+            height: 180px;
+        }
+
+        .product-info {
+            padding: 15px;
+        }
+
+        .product-title {
+            font-size: 1.1rem;
+        }
+
+        .product-description {
+            font-size: 0.8rem;
+        }
+
+        .product-price {
+            font-size: 1rem;
+        }
+
+        .filter-buttons {
+            gap: 0.5rem;
+        }
+
+        .filter-btn {
+            padding: 0.6rem 1.2rem;
+            font-size: 0.85rem;
+        }
+
+        .pagination {
+            justify-content: flex-start;
+            padding: 10px 12px;
+        }
+
+        .page-btn {
+            flex-shrink: 0;
+            padding: 8px 12px;
+            font-size: 0.85rem;
+            min-width: 40px;
+            margin: 0 6px;
+        }
+
+        .scroll-buttons {
+            gap: 10px;
+            margin-top: 6px;
+        }
+
+        .scroll-btn {
+            width: 36px;
+            height: 36px;
+            padding: 8px;
+        }
+
+        .scroll-btn i {
+            font-size: 1rem;
+        }
+
+        .product-count {
+            font-size: 0.9rem;
+        }
+    }
+
+    @media (max-width: 480px) {
+        .products-grid {
+            grid-template-columns: repeat(2, 1fr);
+            gap: 10px;
+        }
+
+        .product-card.hidden {
+            visibility: hidden;
+            height: 0;
+            margin: 0;
+            overflow: hidden;
+        }
+
+        .product-img-container {
+            height: 140px;
+        }
+
+        .product-info {
+            padding: 12px;
+        }
+
+        .product-title {
+            font-size: 1rem;
+        }
+
+        .product-description {
+            font-size: 0.75rem;
+        }
+
+        .product-price {
+            font-size: 0.9rem;
+        }
+
+        .filter-buttons {
+            justify-content: flex-start;
+            overflow-x: auto;
+            padding-bottom: 0.5rem;
+        }
+
+        .filter-btn {
+            flex-shrink: 0;
+        }
+
+        .pagination {
+            padding: 8px 10px;
+        }
+
+        .page-btn {
+            padding: 6px 10px;
+            font-size: 0.8rem;
+            min-width: 35px;
+            margin: 0 5px;
+        }
+
+        .scroll-btn {
+            width: 32px;
+            height: 32px;
+            padding: 6px;
+        }
+
+        .scroll-btn i {
+            font-size: 0.9rem;
+        }
+
+        .scroll-buttons {
+            gap: 8px;
+        }
+
+        .product-count {
+            font-size: 0.85rem;
+        }
+    }
+</style>
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <h1 class="logo">
+                <i class="fas fa-leaf"></i>
+                GreenLeaf
+            </h1>
+            
+           <!-- Navigation Icons -->
+            <div class="nav-icons">
+                <!-- Wishlist Icon -->
+                <div class="wishlist-icon" id="wishlistIcon">
+                    <i class="fas fa-heart"></i>
+                    <span class="wishlist-count" id="wishlistCount">0</span>
+                </div>
+                
+                <!-- Cart Icon -->
+                <div class="cart-icon" id="cartIcon">
+                    <i class="fas fa-shopping-cart"></i>
+                    <span class="cart-count" id="cartCount">0</span>
+                </div>
+                
+                <!-- Hamburger Menu -->
+                <div class="hamburger-menu" id="hamburgerMenu">
+                    <i class="fas fa-bars"></i>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main">
+        <div class="container">
+            <!-- Hero Section -->
+            <section class="hero">
+                <h2>Premium Plants for Your Home</h2>
+                <p>Transform your space with our carefully selected collection of beautiful plants</p>
+            </section>
+             </div>
+    </main>
+
+         
+       
+
+        
+        
+      <!-- Products Section -->
+<section class="products">
+    <h3>Featured Plants</h3>
+    <!-- Filter Section -->
+    <section class="filters-section">
+        <h3 class="filters-title">Browse by Category</h3>
+        <div class="filter-buttons">
+            <button class="filter-btn active" data-filter="all">All Plants</button>
+            <button class="filter-btn" data-filter="indoor">Indoor Plants</button>
+            <button class="filter-btn" data-filter="outdoor">Outdoor Plants</button>
+            <button class="filter-btn" data-filter="succulents">Succulents</button>
+            <button class="filter-btn" data-filter="rare">Rare Collections</button>
+        </div>
+    </section>
+    <div class="products-grid">
+         <!-- Snake plant -->
+        <div class="product-card" data-category="indoor">
+            <div class="product-image">
+                <img src="https://i.ibb.co/BKyJP19k/snakeplant.jpg" alt="Snake plant" loading="lazy">
+            </div>
+            <div class="product-info">
+                <h4 class="product-name">Snake plant</h4>
+                <p class="product-description">Low maintenance plant perfect for beginners</p>
+                <div class="product-rating">
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star-half-alt"></i>
+                    <i class="far fa-star"></i>
+                    <span>(3.5)</span>
+                </div>
+                <div class="product-price">
+                    <span class="original-price">₹300</span>
+                    <span class="discounted-price">₹199.99</span>
+                </div>
+                <div class="product-actions">
+                    <button class="wishlist-btn" data-id="1" data-name="Snake plant" data-price="199.99" data-image="https://i.ibb.co/BKyJP19k/snakeplant.jpg">
+                        <i class="fas fa-heart"></i>
+                    </button>
+                    <button class="add-to-cart-btn" data-id="1" data-name="Snake plant" data-price="199.99" data-image="https://i.ibb.co/BKyJP19k/snakeplant.jpg">
+                        <i class="fas fa-cart-plus"></i>
+                        Add to Cart
+                    </button>
+                </div>
+            </div>
+        </div>
+
+
+        <!-- Golden Pothos -->
+        <div class="product-card" data-category="succulents">
+            <div class="product-image">
+                <img src="https://i.ibb.co/Z6qGPT7R/goldenpothos.jpg" alt="Golden Pothos" loading="lazy">
+            </div>
+            <div class="product-info">
+                <h4 class="product-name">Golden Pothos</h4>
+                <p class="product-description">Low maintenance plant perfect for beginners</p>
+                <div class="product-rating">
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star-half-alt"></i>
+                    <i class="far fa-star"></i>
+                    <span>(3.5)</span>
+                </div>
+                <div class="product-price">
+                    <span class="original-price">₹350</span>
+                    <span class="discounted-price">₹249.99</span>
+                </div>
+                <div class="product-actions">
+                    <button class="wishlist-btn" data-id="2" data-name="Golden Pothos" data-price="249.99" data-image="https://i.ibb.co/Z6qGPT7R/goldenpothos.jpg">
+                        <i class="fas fa-heart"></i>
+                    </button>
+                    <button class="add-to-cart-btn" data-id="2" data-name="Golden Pothos" data-price="249.99" data-image="https://i.ibb.co/Z6qGPT7R/goldenpothos.jpg">
+                        <i class="fas fa-cart-plus"></i>
+                        Add to Cart
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Lavender plant -->
+        <div class="product-card"  data-category="outdoor">
+            <div class="product-image">
+                <img src="https://i.ibb.co/zV075ZcR/lavenderplant.jpg" alt="Lavender plant" loading="lazy">
+            </div>
+            <div class="product-info">
+                <h4 class="product-name">Lavender plant</h4>
+                <p class="product-description">Stunning palm tree for outdoor gardens and patios</p>
+                <div class="product-rating">
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <span>(5.0)</span>
+                </div>
+                <div class="product-price">
+                    <span class="original-price">₹300</span>
+                    <span class="discounted-price">₹199.99</span>
+                </div>
+                <div class="product-actions">
+                    <button class="wishlist-btn" data-id="3" data-name="Lavender plant" data-price="199.99" data-image="https://i.ibb.co/zV075ZcR/lavenderplant.jpg">
+                        <i class="fas fa-heart"></i>
+                    </button>
+                    <button class="add-to-cart-btn" data-id="3" data-name="Lavender plant" data-price="199.99" data-image="https://i.ibb.co/zV075ZcR/lavenderplant.jpg">
+                        <i class="fas fa-cart-plus"></i>
+                        Add to Cart
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Spider plant -->
+        <div class="product-card"  data-category="outdoor">
+            <div class="product-image">
+                <img src="https://i.ibb.co/nMBLBHZJ/spiderplant.jpg" alt="Spider plant" loading="lazy">
+            </div>
+            <div class="product-info">
+                <h4 class="product-name">Spider plant</h4>
+                <p class="product-description">Stunning palm tree for outdoor gardens and patios</p>
+                <div class="product-rating">
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star-half-alt"></i>
+                    <i class="far fa-star"></i>
+                    <span>(3.5)</span>
+                </div>
+                <div class="product-price">
+                    <span class="original-price">₹350</span>
+                    <span class="discounted-price">₹249.99</span>
+                </div>
+                <div class="product-actions">
+                    <button class="wishlist-btn" data-id="4" data-name="Spider plant" data-price="249.99" data-image="https://i.ibb.co/nMBLBHZJ/spiderplant.jpg">
+                        <i class="fas fa-heart"></i>
+                    </button>
+                    <button class="add-to-cart-btn" data-id="4" data-name="Spider plant" data-price="249.99" data-image="https://i.ibb.co/nMBLBHZJ/spiderplant.jpg">
+                        <i class="fas fa-cart-plus"></i>
+                        Add to Cart
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Aleo Vera plant -->
+        <div class="product-card"  data-category="rare">
+            <div class="product-image">
+                <img src="https://i.ibb.co/mrH6LjmJ/aloevera.jpg" alt="Aleo Vera plant" loading="lazy">
+            </div>
+            <div class="product-info">
+                <h4 class="product-name">Aleo Vera plant</h4>
+                <p class="product-description">Low maintenance plant perfect for beginners and plant lovers</p>
+                <div class="product-rating">
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="far fa-star"></i>
+                    <span>(4.0)</span>
+                </div>
+                <div class="product-price">
+                    <span class="original-price">₹450</span>
+                    <span class="discounted-price">₹349.99</span>
+                </div>
+                <div class="product-actions">
+                    <button class="wishlist-btn" data-id="5" data-name="Aleo Vera plant" data-price="349.99" data-image="https://i.ibb.co/mrH6LjmJ/aloevera.jpg">
+                        <i class="fas fa-heart"></i>
+                    </button>
+                    <button class="add-to-cart-btn" data-id="5" data-name="Aleo Vera plant" data-price="349.99" data-image="https://i.ibb.co/mrH6LjmJ/aloevera.jpg">
+                        <i class="fas fa-cart-plus"></i>
+                        Add to Cart
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Basil plant -->
+        <div class="product-card" data-category="indoor">
+            <div class="product-image">
+                <img src="https://i.ibb.co/QvZBXzZG/basilpant.jpg" alt="Basil plant" loading="lazy">
+            </div>
+            <div class="product-info">
+                <h4 class="product-name">Basil plant</h4>
+                <p class="product-description">Also known as the Swiss Cheese Plant, this tropical beauty features.</p>
+                <div class="product-rating">
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <span>(5.0)</span>
+                </div>
+                <div class="product-price">
+                    <span class="original-price">₹300</span>
+                    <span class="discounted-price">₹199.99</span>
+                    
+                </div>
+                <div class="product-actions">
+                    <button class="wishlist-btn" data-id="6" data-name="Basil plant" data-price="199.99" data-image="https://i.ibb.co/QvZBXzZG/basilpant.jpg">
+                        <i class="fas fa-heart"></i>
+                    </button>
+                    <button class="add-to-cart-btn" data-id="6" data-name="Basil plant" data-price="199.99" data-image="https://i.ibb.co/QvZBXzZG/basilpant.jpg">
+                        <i class="fas fa-cart-plus"></i>
+                        Add to Cart
+                    </button>
+                </div>
+            </div>
+        </div>
+
+
+            
+            <!-- Mint plant -->
+<div class="product-card" data-category="rare">
+    <div class="product-image">
+        <img src="https://i.ibb.co/7N41x1bs/mint.jpg" alt="Mint plant" loading="lazy">
+    </div>
+    <div class="product-info">
+        <h4 class="product-name">Mint plant</h4>
+        <p class="product-description">Known for its hardiness, this plant thrives in low light and requires minimal care.</p>
+        <div class="product-rating">
+            <i class="fas fa-star"></i>
+            <i class="fas fa-star"></i>
+            <i class="fas fa-star"></i>
+            <i class="fas fa-star"></i>
+            <i class="fas fa-star-half-alt"></i>
+            <span>(4.5)</span>
+        </div>
+        <div class="product-price">
+            <span class="original-price">₹250</span>
+            <span class="discounted-price">₹149.99</span>
+        </div>
+        <div class="product-actions">
+            <button class="wishlist-btn" data-id="7" data-name="Mint plant" data-price="149.99" data-image="https://i.ibb.co/7N41x1bs/mint.jpg">
+                <i class="fas fa-heart"></i>
+            </button>
+            <button class="add-to-cart-btn" data-id="7" data-name="Mint plant" data-price="149.99" data-image="https://i.ibb.co/7N41x1bs/mint.jpg">
+                <i class="fas fa-cart-plus"></i>
+                Add to Cart
+            </button>
+        </div>
+    </div>
+</div>
+
+<!-- Fiddle Leaf Fig plant -->
+<div class="product-card" data-category="rare">
+    <div class="product-image">
+        <img src="https://i.ibb.co/rRrJ4S4t/Fiddle-Leaf-Fig.jpg" alt="Fiddle Leaf Fig plant" loading="lazy">
+    </div>
+    <div class="product-info">
+        <h4 class="product-name">Fiddle Leaf Fig plant</h4>
+        <p class="product-description">Elegant plant with white blooms, perfect for adding freshness to any space.</p>
+        <div class="product-rating">
+            <i class="fas fa-star"></i>
+            <i class="fas fa-star"></i>
+            <i class="fas fa-star"></i>
+            <i class="fas fa-star"></i>
+            <i class="fas fa-star"></i>
+            <span>(5.0)</span>
+        </div>
+        <div class="product-price">
+             <span class="original-price">₹350</span>
+            <span class="discounted-price">249.99</span>
+        
+        </div>
+        <div class="product-actions">
+            <button class="wishlist-btn" data-id="8" data-name="Fiddle Leaf Fig plant" data-price="249.99" data-image="https://i.ibb.co/rRrJ4S4t/Fiddle-Leaf-Fig.jpg">
+                <i class="fas fa-heart"></i>
+            </button>
+            <button class="add-to-cart-btn" data-id="8" data-name="Fiddle Leaf Fig plant" data-price="249.99" data-image="https://i.ibb.co/rRrJ4S4t/Fiddle-Leaf-Fig.jpg">
+                <i class="fas fa-cart-plus"></i>
+                Add to Cart
+            </button>
+        </div>
+    </div>
+</div>
+
+<!-- Rubber plant -->
+<div class="product-card" data-category="rare">
+    <div class="product-image">
+        <img src="https://i.ibb.co/MxXVGT4K/Rubber-Plant.jpg" alt="Rubber plant" loading="lazy">
+    </div>
+    <div class="product-info">
+        <h4 class="product-name">Rubber plant</h4>
+        <p class="product-description">Elegant plant with white blooms, perfect for adding freshness to any space.</p>
+        <div class="product-rating">
+            <i class="fas fa-star"></i>
+            <i class="fas fa-star"></i>
+            <i class="fas fa-star"></i>
+            <i class="fas fa-star"></i>
+            <i class="fas fa-star"></i>
+            <span>(5.0)</span>
+        </div>
+        <div class="product-price">
+             <span class="original-price">₹300</span>
+            <span class="discounted-price">209.99</span>
+        
+        </div>
+        <div class="product-actions">
+            <button class="wishlist-btn" data-id="9" data-name="Rubber plant" data-price="209.99" data-image="https://i.ibb.co/MxXVGT4K/Rubber-Plant.jpg">
+                <i class="fas fa-heart"></i>
+            </button>
+            <button class="add-to-cart-btn" data-id="9" data-name="Rubber plant" data-price="209.99" data-image="https://i.ibb.co/MxXVGT4K/Rubber-Plant.jpg">
+                <i class="fas fa-cart-plus"></i>
+                Add to Cart
+            </button>
+        </div>
+    </div>
+</div>
+
+
+   </div>
+
+
+
+    <div class="pagination-controls">
+    <div class="pagination"></div>
+    <div class="scroll-buttons">
+        <button class="scroll-btn scroll-left"><i class="fas fa-chevron-left"></i></button>
+        <button class="scroll-btn scroll-right"><i class="fas fa-chevron-right"></i></button>
+    </div>
+</div>
+<div class="product-count"></div>
+</section>
+
+
+      
+    <script> 
+       // Pagination and Filter functionality
+        document.addEventListener('DOMContentLoaded', function() {
+            const filterButtons = document.querySelectorAll('.filter-btn');
+            const productCards = document.querySelectorAll('.product-card');
+            const pagination = document.querySelector('.pagination');
+            const perPage = 8;
+            let currentPage = 1;
+            let currentFilter = 'all';
+
+            function updateProducts() {
+                const cards = Array.from(productCards);
+                const filteredCards = currentFilter === 'all' ? cards : cards.filter(card => card.getAttribute('data-category') === currentFilter);
+                const totalPages = Math.ceil(filteredCards.length / perPage);
+
+                // Update pagination buttons
+                pagination.innerHTML = '';
+                for (let i = 1; i <= totalPages; i++) {
+                    const btn = document.createElement('button');
+                    btn.textContent = i;
+                    btn.classList.add('page-btn');
+                    if (i === currentPage) btn.classList.add('active');
+                    btn.addEventListener('click', function() {
+                        currentPage = i;
+                        updateProducts();
+                    });
+                    pagination.appendChild(btn);
+                }
+
+                // Hide all cards
+                cards.forEach(card => card.style.display = 'none');
+
+                // Show the current page's cards
+                const start = (currentPage - 1) * perPage;
+                const end = start + perPage;
+                filteredCards.slice(start, end).forEach(card => card.style.display = 'block');
+            }
+
+            // Filter button clicks
+            filterButtons.forEach(button => {
+                button.addEventListener('click', function() {
+                    filterButtons.forEach(btn => btn.classList.remove('active'));
+                    this.classList.add('active');
+                    currentFilter = this.getAttribute('data-filter');
+                    currentPage = 1;
+                    updateProducts();
+                });
+            });
+
+            // Initial update
+            updateProducts();
+        });
+        
+    </script>
+       
+
+
+
+
+
+        <!-- Product Count Script -->
+       <script>
+document.addEventListener('DOMContentLoaded', function() {
+    const filterButtons = document.querySelectorAll('.filter-btn');
+    const productCards = document.querySelectorAll('.product-card');
+    const pagination = document.querySelector('.pagination');
+    const productCount = document.querySelector('.product-count');
+    const perPage = 8;
+    let currentPage = 1;
+    let currentFilter = 'all';
+
+    function updateProducts() {
+        const cards = Array.from(productCards);
+        const filteredCards = currentFilter === 'all' ? cards : cards.filter(card => card.getAttribute('data-category') === currentFilter);
+        const totalPages = Math.ceil(filteredCards.length / perPage);
+        const totalProducts = filteredCards.length;
+
+        // Update pagination buttons
+        pagination.innerHTML = '';
+        for (let i = 1; i <= totalPages; i++) {
+            const btn = document.createElement('button');
+            btn.textContent = i;
+            btn.classList.add('page-btn');
+            if (i === currentPage) btn.classList.add('active');
+            btn.addEventListener('click', function() {
+                currentPage = i;
+                updateProducts();
+            });
+            pagination.appendChild(btn);
+        }
+
+        // Update product count message
+        const productsSeen = Math.min(currentPage * perPage, totalProducts);
+        productCount.textContent = `You have seen ${productsSeen} products out of ${totalProducts}`;
+
+        // Hide all cards
+        cards.forEach(card => card.style.display = 'none');
+
+        // Show the current page's cards
+        const start = (currentPage - 1) * perPage;
+        const end = start + perPage;
+        filteredCards.slice(start, end).forEach(card => card.style.display = 'block');
+    }
+
+    // Filter button clicks
+    filterButtons.forEach(button => {
+        button.addEventListener('click', function() {
+            filterButtons.forEach(btn => btn.classList.remove('active'));
+            this.classList.add('active');
+            currentFilter = this.getAttribute('data-filter');
+            currentPage = 1;
+            updateProducts();
+        });
+    });
+
+    // Initial update
+    updateProducts();
+});
+</script>
+    
+
+<script>
+  const scrollLeftBtn = document.querySelector('.scroll-left');
+const scrollRightBtn = document.querySelector('.scroll-right');
+const paginationContainer = document.querySelector('.pagination');
+
+scrollLeftBtn.addEventListener('click', () => {
+    paginationContainer.scrollBy({ left: -100, behavior: 'smooth' });
+});
+
+scrollRightBtn.addEventListener('click', () => {
+    paginationContainer.scrollBy({ left: 100, behavior: 'smooth' });
+});
+</script>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+     <!-- Full Screen Hamburger Menu -->
+    <div class="hamburger-overlay" id="hamburgerOverlay">
+        <button class="close-hamburger" id="closeHamburger">
+            <i class="fas fa-times"></i>
+        </button>
+        <nav class="fullscreen-menu">
+            <div class="menu-strip strip-1" data-delay="0">
+                <a href="index.html" class="menu-link">
+                    <i class="fas fa-home"></i>
+                    <span>HOME</span>
+                </a>
+            </div>
+            <div class="menu-strip strip-2" data-delay="100">
+                <a href="project.html" class="menu-link">
+                    <i class="fas fa-leaf"></i>
+                    <span>OUR PROJECTS</span>
+                </a>
+            </div>
+            <div class="menu-strip strip-3" data-delay="200">
+                <a href="about.html" class="menu-link">
+                    <i class="fas fa-info-circle"></i>
+                    <span>ABOUT US</span>
+                </a>
+            </div>
+            <div class="menu-strip strip-4" data-delay="300">
+                <a href="contact.html" class="menu-link">
+                    <i class="fas fa-envelope"></i>
+                    <span>CONTACT US</span>
+                </a>
+            </div>
+            <div class="menu-strip strip-5" data-delay="400">
+                <a href="services.html" class="menu-link">
+                    <i class="fas fa-user"></i>
+                    <span>SERVICES</span>
+                </a>
+            </div>
+        </nav>
+    </div>
+    <!-- Wishlist Modal -->
+    <div class="wishlist-modal" id="wishlistModal">
+        <div class="wishlist-modal-content">
+            <div class="wishlist-header">
+                <h3>Your Wishlist</h3>
+                <button class="close-wishlist" id="closeWishlist">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            
+            <div class="wishlist-body">
+                <div class="wishlist-items" id="wishlistItems">
+                    <!-- Wishlist items will be dynamically inserted here -->
+                </div>
+                
+                <!-- Wishlist Note -->
+                <div class="wishlist-note">
+                    <div class="note-icon">ℹ️</div>
+                    <div class="note-text">
+                        <strong>Note:</strong> If you ever see NaN displayed for a product in your cart or wishlist, please refresh the page and revisit the section. This will update the values automatically.
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Cart Modal -->
+    <div class="cart-modal" id="cartModal">
+        <div class="cart-modal-content">
+            <div class="cart-header">
+                <h3>Your Cart</h3>
+                <button class="close-cart" id="closeCart">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            
+            <div class="cart-body">
+                <div class="cart-items" id="cartItems">
+                    <!-- Cart items will be dynamically inserted here -->
+                </div>
+                
+                <!-- Cart Note -->
+                <div class="cart-note">
+                    <div class="note-icon">ℹ️</div>
+                    <div class="note-text">
+                        <strong>Note:</strong> If you ever see NaN displayed for a product in your cart or wishlist, please refresh the page and revisit the section. This will update the values automatically.
+                    </div>
+                </div>
+                
+                <div class="cart-total">
+                    <div class="total-row">
+                        <span>Subtotal: Rs <span id="cartSubtotal">0.00</span></span>
+                    </div>
+                    <div class="total-row">
+                        <span>Shipping: Rs <span id="shippingCharges">200.00</span></span>
+                    </div>
+                    <div class="total-row total-final">
+                        <span>Total: Rs <span id="cartTotal">0.00</span></span>
+                    </div>
+                </div>
+                
+                <!-- Customer Information Form -->
+                <form class="customer-form" id="customerForm">
+                    <h4>Customer Information</h4>
+                    
+                    <div class="form-group">
+                              <label for="customer_name">Full Name *</label>
+                        <input type="text" id="customer_name" name="customer_name" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="email">Email Address *</label>
+                        <input type="email" id="email" name="email" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="phone">Phone Number *</label>
+                        <input type="tel" id="phone" name="phone" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="address">Address *</label>
+                        <textarea id="address" name="address" rows="3" required></textarea>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="pincode">Pincode *</label>
+                        <input type="text" id="pincode" name="pincode" required pattern="[0-9]{6}">
+                    </div>
+                    
+                    <!-- Payment Instructions -->
+                    <div class="payment-instructions">
+                        <h4>💳 Payment Instructions</h4>
+                        <div class="payment-details">
+                            <p>Please transfer the total amount of <strong>₹<span id="paymentTotal">0.00</span></strong> to the following phone number:</p>
+                            <div class="payment-number">
+                                <strong>📱 6005450615</strong>
+                            </div>
+                            
+                            <p>After completing the payment, kindly take a screenshot of the transaction for security purposes and send it to us via:</p>
+                            
+                            <div class="contact-methods">
+                                <div class="contact-item">
+                                    <span class="contact-icon">📱</span>
+                                    <span class="contact-text">WhatsApp: <strong>+91 6005450615</strong></span>
+                                </div>
+                                <div class="contact-item">
+                                    <span class="contact-icon">📧</span>
+                                    <span class="contact-text">Email: <strong>kgreenhomes26@gmail.com</strong></span>
+                                </div>
+                            </div>
+                            
+                            <div class="verification-note">
+                                <span class="check-icon">✅</span>
+                                <span>Once your payment is verified, your order will be confirmed.</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <button type="submit" class="place-order-btn" id="placeOrderBtn">
+                        <i class="fas fa-check"></i>
+                        Place Order
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Loading Overlay -->
+    <div class="loading-overlay" id="loadingOverlay">
+        <div class="loading-spinner">
+            <i class="fas fa-spinner fa-spin"></i>
+            <p>Processing your order...</p>
+        </div>
+    </div>
+
+    <!-- Success Message -->
+    <div class="success-message" id="successMessage">
+        <div class="success-content">
+            <i class="fas fa-check-circle"></i>
+            <h3>Order Placed Successfully!</h3>
+            <p>Thank you for your order. You will receive a confirmation email shortly.</p>
+            <button class="close-success" id="closeSuccess">Continue Shopping</button>
+        </div>
+    </div>
+
+
+
+
+ <!-- Footer section -->
+<footer>
+    <div class="leaf-decoration leaf-1">
+      <i class="fas fa-leaf"></i>
+    </div>
+    <div class="leaf-decoration leaf-2">
+      <i class="fas fa-leaf"></i>
+    </div>
+    <div class="container footer-content">
+      <div class="row">
+        <div class="col-lg-4 col-md-6 mb-4">
+          <div class="footer-logo">K <span>Green Homes</span></div>
+          <p class="footer-desc">Transforming spaces with nature's beauty. Premium interior and exterior plants for homes and offices across the country.</p>
+          <div class="social-icons">
+            <a href="#"><i class="fab fa-facebook-f"></i></a>
+            <a href="#"><i class="fab fa-instagram"></i></a>
+            <a href="#"><i class="fab fa-twitter"></i></a>
+            <a href="#"><i class="fab fa-pinterest"></i></a>
+            <a href="#"><i class="fab fa-youtube"></i></a>
+          </div>
+        </div>
+        <div class="col-lg-2 col-md-6 mb-4">
+          <h4 class="footer-heading">Quick Links</h4>
+          <ul class="footer-links">
+            <li><a href="https://www.instagram.com/k.greenhomes?igsh=NW44aTk3M3ltZjM4">Home</a></li>
+            <li><a href="#">About Us</a></li>
+            <li><a href="#">Services</a></li>
+            <li><a href="#">Plants</a></li>
+            <li><a href="#">Projects</a></li>
+          </ul>
+        </div>
+        <div class="col-lg-3 col-md-6 mb-4">
+          <h4 class="footer-heading">Contact Info</h4>
+          <ul class="contact-info">
+            <li>
+              <i class="fas fa-map-marker-alt"></i>
+              <span>19014, Hyderpora Bye Pass, Srinagar, J&K, India</span>
+            </li>
+            <li>
+              <i class="fas fa-phone"></i>
+              <span>+91 6005450615</span>
+            </li>
+            <li>
+              <i class="fas fa-envelope"></i>
+              <span>kgreenhomes26@gmail.com</span>
+            </li>
+            <li>
+              <i class="fas fa-clock"></i>
+              <span>Mon-Sat: 9AM - 6PM</span>
+            </li>
+          </ul>
+        </div>
+        <div class="col-lg-3 col-md-6 mb-4">
+          <h4 class="footer-heading">Newsletter</h4>
+          <p class="footer-desc">Subscribe to our newsletter to get updates on our latest plants and offers.</p>
+          <div class="newsletter-form">
+            <input type="email" placeholder="Your Email Address">
+            <button>Subscribe</button>
+          </div>
+          <h4 class="footer-heading" style="margin-top: 30px;">Payment Methods</h4>
+          <div class="payment-methods">
+            <i class="fab fa-cc-visa"></i>
+            <i class="fab fa-cc-mastercard"></i>
+            <i class="fab fa-cc-paypal"></i>
+            <i class="fab fa-cc-apple-pay"></i>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div class="container">
+        <p>&copy; 2023 K Green Homes. All Rights Reserved. | Designed with <i class="fas fa-heart" style="color: #4CAF50;"></i></p>
+      </div>
+    </div>
+    <a href="#" class="back-to-top">
+      <i class="fas fa-arrow-up"></i>
+    </a>
+</footer>
+
+<style>
+footer {
+    background-color: #000;
+    color: #fff;
+    padding: 70px 0 20px;
+    border-top: 1px solid #333;
+    position: relative;
+    overflow: hidden;
+}
+
+footer::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 5px;
+    background: linear-gradient(90deg, #4CAF50, #8BC34A, #4CAF50);
+}
+
+/* Override .row for explicit 4-column grid on desktop */
+.footer-content .row {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr); /* 4 equal columns */
+    gap: 20px; /* Consistent spacing instead of Bootstrap gutters */
+    margin: 0; /* Remove Bootstrap row margins */
+}
+
+.footer-logo {
+    font-size: 2.2rem;
+    font-weight: 700;
+    margin-bottom: 20px;
+    color: #4CAF50;
+}
+
+.footer-logo span {
+    color: #8BC34A;
+}
+
+.footer-desc {
+    color: #aaa;
+    margin-bottom: 30px;
+    max-width: 400px;
+    line-height: 1.6;
+}
+
+.footer-heading {
+    font-size: 1.2rem;
+    font-weight: 600;
+    margin-bottom: 25px;
+    color: #4CAF50;
+    position: relative;
+    padding-bottom: 10px;
+}
+
+.footer-heading::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 40px;
+    height: 2px;
+    background: #8BC34A;
+}
+
+.footer-links {
+    list-style: none;
+    padding: 0;
+}
+
+.footer-links li {
+    margin-bottom: 12px;
+}
+
+.footer-links a {
+    color: #ccc;
+    text-decoration: none;
+    transition: all 0.3s ease;
+}
+
+.footer-links a:hover {
+    color: #4CAF50;
+    transform: translateX(5px);
+}
+
+.contact-info {
+    list-style: none;
+    padding: 0;
+    color: #ccc;
+}
+
+.contact-info li {
+    margin-bottom: 15px;
+    display: flex;
+    align-items: flex-start;
+}
+
+.contact-info i {
+    color: #4CAF50;
+    margin-right: 10px;
+    margin-top: 5px;
+}
+
+.social-icons {
+    display: flex;
+    margin-top: 20px;
+}
+
+.social-icons a {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: #222;
+    color: #fff;
+    margin-right: 15px;
+    text-decoration: none;
+    transition: all 0.3s ease;
+}
+
+.social-icons a:hover {
+    background: linear-gradient(45deg, #4CAF50, #8BC34A);
+    transform: translateY(-5px);
+    box-shadow: 0 5px 15px rgba(76, 175, 80, 0.3);
+}
+
+.newsletter-form {
+    position: relative;
+    margin-top: 20px;
+}
+
+.newsletter-form input {
+    width: 100%;
+    padding: 12px 20px;
+    padding-right: 110px; /* 👈 Add extra space so text doesn’t overlap with button */
+    background: #111;
+    border: 1px solid #333;
+    border-radius: 30px;
+    color: #fff;
+    outline: none;
+    box-sizing: border-box; /* 👈 ensures padding doesn’t break layout */
+}
+
+.newsletter-form button {
+    position: absolute;
+    right: 5px;
+    top: 5px;
+    background: #4CAF50;
+    color: #fff;
+    border: none;
+    border-radius: 30px;
+    padding: 7px 20px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.newsletter-form button:hover {
+    background: #3e8e41;
+}
+
+
+.payment-methods {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 20px;
+}
+
+.payment-methods i {
+    font-size: 2rem;
+    color: #ccc;
+    transition: all 0.3s ease;
+}
+
+.payment-methods i:hover {
+    color: #4CAF50;
+    transform: translateY(-3px);
+}
+
+.footer-bottom {
+    text-align: center;
+    padding-top: 40px;
+    margin-top: 40px;
+    border-top: 1px solid #333;
+    color: #999;
+    font-size: 0.9rem;
+}
+
+.back-to-top {
+    position: fixed;
+    right: 30px;
+    bottom: 30px;
+    width: 50px;
+    height: 50px;
+    background: #4CAF50;
+    color: #fff;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none;
+    transition: all 0.3s ease;
+    box-shadow: 0 0 15px rgba(76, 175, 80, 0.5);
+}
+
+.back-to-top:hover {
+    background: #3e8e41;
+    transform: translateY(-5px);
+}
+
+.leaf-decoration {
+    position: absolute;
+    opacity: 0.1;
+}
+
+.leaf-1 {
+    top: 20%;
+    left: 5%;
+    font-size: 5rem;
+    color: #4CAF50;
+    transform: rotate(-30deg);
+}
+
+.leaf-2 {
+    bottom: 20%;
+    right: 5%;
+    font-size: 5rem;
+    color: #8BC34A;
+    transform: rotate(20deg);
+}
+
+/* Desktop-specific margins for left and right sides */
+@media (min-width: 992px) {
+    .footer-content {
+        margin-left: 2rem;
+        margin-right: 2rem;
+    }
+    .footer-content .row {
+        grid-template-columns: repeat(4, 1fr); /* Ensure 4 columns on desktop */
+    }
+}
+
+/* Responsive for footer - Keeps 4 columns but stacks on smaller screens */
+@media (max-width: 992px) {
+    .footer-content .row {
+        grid-template-columns: repeat(2, 1fr); /* 2 columns on medium (tablets) */
+    }
+}
+
+@media (max-width: 576px) {
+    .footer-content .row {
+        grid-template-columns: 1fr; /* 1 column on small (mobile) */
+        gap: 15px;
+    }
+    .footer-logo {
+        font-size: 1.8rem;
+    }
+    .footer-heading {
+        font-size: 1.1rem;
+    }
+    .contact-info li {
+        font-size: 0.9rem;
+    }
+    .footer-bottom {
+        font-size: 0.8rem;
+    }
+    .newsletter-form input {
+        border-radius: 30px 30px 0 0;
+        margin-bottom: 10px;
+    }
+    .newsletter-form button {
+        width: 100%;
+        border-radius: 0 0 30px 30px;
+        position: static;
+    }
+    .social-icons {
+        justify-content: center;
+    }
+    .back-to-top {
+        right: 50%;
+        transform: translateX(50%);
+    }
+}
+
+@media (max-width: 1200px) {
+    .lu-image-grid {
+        grid-template-columns: repeat(3, 1fr);
+    }
+}
+
+@media (max-width: 992px) {
+    .lu-image-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+    .hero-content {
+        padding: 10px;
+    }
+    .hero-headline {
+        font-size: 1.6rem;
+    }
+    .hero-description {
+        font-size: 0.85rem;
+        line-height: 1.5;
+    }
+    .scroll-indicator {
+        bottom: 15px;
+    }
+    .footer-heading {
+        margin-top: 30px;
+    }
+}
+    </style>
+
+    <script src="script.js"></script>
+</body>
+</html>

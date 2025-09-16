@@ -1,0 +1,2697 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>K Green Homes - About Us</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+  
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600&family=Poppins:wght@300;400;500&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --primary-navy: #0a2540;
+      --secondary-blue: #335c81;
+      --accent-gold: #c89666;
+      --light-beige: #f9f7f3;
+      --dark-charcoal: #2c3e50;
+    }
+
+    body {
+      margin: 0;
+      font-family: 'Poppins', sans-serif;
+      background: #f8f9fa;
+      color: #4a4a4a;
+      overflow-x: hidden;
+      background: var(--light-beige);
+    }
+
+    h1,h2,h3,h4,h5,h6 {
+      font-family: 'Playfair Display', serif;
+    }
+
+    .navbar {
+      z-index: 2000;
+      background: transparent;
+    }
+
+    .navbar .logo {
+      color: white !important;
+    }
+
+    .hamburger {
+      width: 30px;
+      height: 22px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      cursor: pointer;
+      position: relative;
+      z-index: 2100;
+    }
+
+    .hamburger span {
+      height: 3px;
+      width: 100%;
+      background: rgb(255, 255, 255);
+      border-radius: 2px;
+      transition: 0.4s ease;
+    }
+
+    .hamburger.active span:nth-child(1) {
+      transform: rotate(45deg) translateY(9px);
+      background: rgb(255, 255, 255);
+    }
+
+    .hamburger.active span:nth-child(2) {
+      opacity: 0;
+    }
+
+    .hamburger.active span:nth-child(3) {
+      transform: rotate(-45deg) translateY(-9px);
+      background: rgb(255, 255, 255);
+    }
+
+    .overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100vh;
+      z-index: 1000;
+      display: flex;
+      flex-direction: column;
+      transform: translateY(-100%);
+      transition: transform 0.5s ease;
+      pointer-events: none;
+    }
+
+    .overlay.active {
+      transform: translateY(0);
+      pointer-events: auto;
+    }
+
+    .menu-item {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background-color: var(--bg-color);
+      transform: translateY(-100%);
+      transition: transform 0.6s ease;
+    }
+
+    .menu-item a {
+      font-size: 2rem;
+      color: white;
+      text-decoration: none;
+      font-weight: 600;
+      letter-spacing: 2px;
+    }
+
+    .menu-item.show {
+      transform: translateY(0);
+    }
+
+    .hero-section {
+      width: 100%;
+      height: 50vh;
+      position: relative;
+      background: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)),
+          url('https://images.unsplash.com/photo-1416879595882-3373a0480b5b?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1470&q=80') center/cover no-repeat !important;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      color: #ffffff;
+      font-family: 'Roboto', sans-serif;
+      text-align: center;
+      overflow: hidden;
+    }
+
+    .hero-content {
+      max-width: 800px;
+      padding: 20px;
+    }
+
+    .hero-headline {
+      font-size: 3rem;
+      font-weight: 700;
+      letter-spacing: 1px;
+      margin-bottom: 15px;
+      text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.4);
+    }
+
+    .hero-description {
+      font-size: 1.1rem;
+      font-weight: 400;
+      line-height: 1.6;
+      max-width: 600px;
+      margin: 0 auto;
+      text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.3);
+    }
+
+    .scroll-indicator {
+      position: absolute;
+      bottom: 30px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 2;
+    }
+
+    .scroll-indicator span {
+      display: block;
+      width: 22px;
+      height: 38px;
+      border: 2px solid #ffffff;
+      border-radius: 20px;
+      position: relative;
+    }
+
+    .scroll-indicator span::after {
+      content: '';
+      position: absolute;
+      top: 8px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 5px;
+      height: 5px;
+      background: #ffffff;
+      border-radius: 50%;
+      animation: scroll 1.5s infinite;
+    }
+
+    @keyframes scroll {
+      0% { opacity: 0; transform: translate(-50%, 0); }
+      50% { opacity: 1; transform: translate(-50%, 12px); }
+      100% { opacity: 0; transform: translate(-50%, 24px); }
+    }
+
+    .about-section {
+      padding: 80px 0;
+      background: linear-gradient(135deg, #ffffff, #e9ecef);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .about-section::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: url('https://images.pexels.com/photos/1571460/pexels-photo-1571460.jpeg?auto=compress&cs=tinysrgb&w=600') no-repeat center center;
+      background-size: cover;
+      opacity: 0.1;
+      z-index: 0;
+    }
+
+    .about-section::after {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: repeating-linear-gradient(to bottom, transparent 0, rgba(255, 215, 0, 0.05) 1px);
+      opacity: 0.5;
+      z-index: 0;
+    }
+
+    .about-section__container {
+      position: relative;
+      z-index: 1;
+    }
+
+    .about-section__card {
+      background: rgba(255, 255, 255, 0.1);
+      backdrop-filter: blur(10px);
+      border-radius: 12px;
+      border: 1px solid rgba(255, 215, 0, 0.2);
+      padding: 20px;
+      box-shadow: 0 8px 32px rgba(0, 0, 0, 0.05);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .about-section__card:hover {
+      transform: scale(1.02);
+      box-shadow: 0 12px 40px rgba(255, 215, 0, 0.2);
+    }
+
+    .about-section__heading {
+      font-family: 'Playfair Display', serif;
+      font-size: 2.8rem;
+      font-weight: 800;
+      color: #2c3e50;
+      margin-bottom: 20px;
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+      position: relative;
+      opacity: 0;
+      animation: about-section__fadeInTitle 1s ease-in-out forwards;
+    }
+
+    .about-section__heading::after {
+      content: '';
+      width: 80px;
+      height: 4px;
+      background: linear-gradient(90deg, #3498db, #1abc9c);
+      position: absolute;
+      bottom: -10px;
+      left: 0;
+    }
+
+    @keyframes about-section__fadeInTitle {
+      0% { opacity: 0; transform: translateY(-20px); }
+      100% { opacity: 1; transform: translateY(0); }
+    }
+
+    .about-section__heading::before {
+      content: '';
+      position: absolute;
+      top: -20px;
+      left: 0;
+      width: 100%;
+      height: 2px;
+      background: #ffd700;
+      transform: scaleX(0);
+      transition: transform 0.3s ease;
+    }
+
+    .about-section__card:hover .about-section__heading::before {
+      transform: scaleX(1);
+    }
+
+    .about-section__text {
+      font-family: 'Poppins', sans-serif;
+      font-size: 1.1rem;
+      color: #34495e;
+      line-height: 1.8;
+      margin-bottom: 30px;
+      overflow: visible;
+      white-space: normal;
+      position: relative;
+      transition: background 0.3s ease;
+    }
+
+    .about-section__text:hover {
+      background: linear-gradient(to right, #ffd700, transparent);
+    }
+
+    .about-section__buttons .btn {
+      font-family: 'Poppins', sans-serif;
+      font-size: 1rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      padding: 12px 30px;
+      border-radius: 50px;
+      margin-right: 15px;
+      margin-bottom: 15px;
+      border: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      transition: background 0.3s ease, transform 0.3s ease, box-shadow 0.3s ease;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+    }
+
+    .about-section__btn-call-us {
+      background: linear-gradient(90deg, #3498db, #1abc9c);
+      color: #ffffff;
+    }
+
+    .about-section__btn-whatsapp {
+      background: linear-gradient(90deg, #25d366, #20bf55);
+      color: #ffffff;
+    }
+
+    .about-section__btn-call-us:hover,
+    .about-section__btn-whatsapp:hover {
+      background: linear-gradient(90deg, #1abc9c, #ffd700);
+      transform: translateY(-3px);
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3);
+      animation: about-section__buttonPulse 1.5s infinite;
+    }
+
+    .about-section__icon {
+      transition: transform 0.3s ease, stroke 0.3s ease;
+    }
+
+    .about-section__btn-call-us:hover .about-section__icon,
+    .about-section__btn-whatsapp:hover .about-section__icon {
+      transform: scale(1.2);
+      stroke: #ffd700;
+    }
+
+    @keyframes about-section__buttonPulse {
+      0% { box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2); }
+      50% { box-shadow: 0 4px 20px rgba(255, 215, 0, 0.4); }
+      100% { box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2); }
+    }
+
+    .about-section__image img {
+      width: 70%;
+      height: auto;
+      aspect-ratio: 4/3;
+      object-fit: cover;
+      border-radius: 15px;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+      transition: transform 0.5s ease;
+    }
+
+    .about-section__image:hover img {
+      transform: perspective(1000px) rotateY(5deg);
+    }
+
+    .about-section__progress {
+      display: none;
+      width: 200px;
+      height: 4px;
+      background: #e6e6e6;
+      margin: 20px auto 0;
+      border-radius: 2px;
+    }
+
+    .about-section__progress-bar {
+      width: 0;
+      height: 100%;
+      background: linear-gradient(to right, #1abc9c, #ffd700);
+      transition: width 2s ease;
+      animation: about-section__progressPulse 2s ease-in-out infinite;
+    }
+
+    @keyframes about-section__progressPulse {
+      0%, 100% { box-shadow: 0 0 5px rgba(26, 188, 156, 0.3); }
+      50% { box-shadow: 0 0 15px rgba(26, 188, 156, 0.5); }
+    }
+
+    .about-section {
+      cursor: pointer;
+    }
+
+    .about-section:hover {
+      cursor: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20"><circle cx="10" cy="10" r="8" fill="#ffd700" stroke="#1a2a44" stroke-width="2"/></svg>'), pointer;
+    }
+
+    .about-section__heading::after {
+      content: '';
+      display: block;
+      margin: 20px auto 0;
+      width: 100px;
+      height: 2px;
+      background: #ffd700;
+      border-radius: 1px;
+      opacity: 0;
+      animation: about-section__drawDivider 1s ease-in-out 0.5s forwards;
+    }
+
+    @keyframes about-section__drawDivider {
+      0% { width: 0; opacity: 1; }
+      100% { width: 100px; opacity: 1; }
+    }
+
+    .section-title {
+      color: var(--primary-navy);
+      font-weight: 700;
+      margin-bottom: 25px;
+      position: relative;
+      letter-spacing: 1px;
+      display: inline-block;
+    }
+
+    .section-title::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      bottom: -8px;
+      width: 0;
+      height: 3px;
+      background: linear-gradient(to right, var(--accent-gold), var(--secondary-blue));
+      animation: underline-grow 1.5s forwards;
+    }
+
+    @keyframes underline-grow {
+      to { width: 100%; }
+    }
+
+    .service-card {
+      background: linear-gradient(145deg, #fff, #f8f9fa);
+      border-radius: 15px;
+      padding: 25px 20px;
+      transition: all 0.4s ease;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.04);
+      border: 1px solid rgba(200,150,102,0.1);
+      transform-style: preserve-3d;
+      overflow: hidden;
+    }
+
+    .service-card:hover {
+      transform: translateY(-6px) rotateX(5deg) rotateY(5deg);
+      box-shadow: 0 18px 40px rgba(0,0,0,0.12);
+    }
+
+    .service-image {
+      width: 100%;
+      height: auto;
+      border-radius: 10px;
+      margin-bottom: 15px;
+      transition: transform 0.5s ease, box-shadow 0.5s ease;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    }
+
+    .service-card:hover .service-image {
+      transform: scale(1.1) rotate(2deg);
+      box-shadow: 0 8px 20px rgba(200,150,102,0.5);
+    }
+
+    .counter-item {
+      background: #fff;
+      border-radius: 15px;
+      padding: 20px;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.04);
+      animation: float 4s ease-in-out infinite;
+    }
+
+    @keyframes float {
+      0%,100% { transform: translateY(0); }
+      50% { transform: translateY(-8px); }
+    }
+
+    .vision-box {
+      background: linear-gradient(135deg, var(--primary-navy), var(--secondary-blue));
+      color: #fff;
+      border-radius: 15px;
+      padding: 40px 30px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .vision-box::before {
+      content: '';
+      position: absolute;
+      top: -50px;
+      left: -50px;
+      width: 200px;
+      height: 200px;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.08);
+      animation: pulse-bg 6s infinite;
+    }
+
+    @keyframes pulse-bg {
+      0%,100% { transform: scale(1); opacity: 0.4; }
+      50% { transform: scale(1.3); opacity: 0.2; }
+    }
+
+    .stagger-fade {
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity 0.8s ease, transform 0.8s ease;
+    }
+
+    .stagger-fade.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .lu-image-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .lu-image-card {
+      position: relative;
+      border-radius: 14px;
+      overflow: hidden;
+      cursor: pointer;
+      background: #eee;
+      aspect-ratio: 4 / 3;
+      transform: perspective(700px) rotateX(0) rotateY(0) translateZ(0);
+      transition: transform .35s ease, box-shadow .35s ease;
+      will-change: transform;
+    }
+
+    .lu-image-card img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform .6s ease, filter .6s ease;
+      filter: saturate(0.95) contrast(1.02);
+    }
+
+    .lu-image-card:hover img {
+      transform: scale(1.06);
+      filter: saturate(1.05) contrast(1.05);
+    }
+
+    .lu-image-card:hover {
+      box-shadow: 0 16px 40px rgba(0,0,0,.16);
+    }
+
+    .lu-overlay {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(180deg, rgba(10,37,64,.08) 0%, rgba(10,37,64,.55) 100%);
+      color: #fff;
+      opacity: 0;
+      transition: opacity .35s ease;
+      padding: 10px;
+      text-align: center;
+    }
+
+    .lu-overlay span {
+      font-weight: 600;
+      letter-spacing: .3px;
+      line-height: 1.2;
+      text-shadow: 0 2px 8px rgba(0,0,0,.35);
+    }
+
+    .lu-image-card:hover .lu-overlay {
+      opacity: 1;
+    }
+
+    .lu-image-card {
+      opacity: 0;
+      transform: translateY(16px) perspective(700px) rotateX(0) rotateY(0);
+    }
+
+    .lu-image-card.lu-visible {
+      opacity: 1;
+      transform: translateY(0) perspective(700px) rotateX(0) rotateY(0);
+      transition: opacity .6s ease, transform .6s ease;
+    }
+
+
+    .mb-4.text-center {
+      font-family: 'Playfair Display', serif;
+      font-size: 2rem;
+      font-weight: 700;
+    }
+
+    @media (max-width: 1200px) {
+      .lu-image-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+
+    @media (max-width: 992px) {
+      .lu-image-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .mb-4.text-center {
+        font-size: 1.5rem;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .navbar .logo {
+        font-size: 1rem !important;
+        margin-top: -8px !important;
+        line-height: 1.2 !important;
+      }
+      .hero-section {
+        background-image: linear-gradient(rgba(0, 0, 0, 0.4), rgba(0, 0, 0, 0.4)),
+            url('https://images.pexels.com/photos/1353120/pexels-photo-1353120.jpeg?auto=compress&cs=tinysrgb&w=600');
+      }
+      .hero-content {
+        padding: 15px;
+        max-width: 90%;
+      }
+      .hero-headline {
+        font-size: 2rem;
+        margin-bottom: 10px;
+        line-height: 1.3;
+      }
+      .hero-description {
+        font-size: 0.95rem;
+        max-width: 85%;
+      }
+      .scroll-indicator {
+        bottom: 20px;
+      }
+      .scroll-indicator span {
+        width: 18px;
+        height: 32px;
+      }
+      .scroll-indicator span::after {
+        width: 4px;
+        height: 4px;
+      }
+      .about-section {
+        padding: 40px 0;
+      }
+      .about-section__card {
+        padding: 15px;
+      }
+      .about-section__heading {
+        font-size: 2rem;
+      }
+      .about-section__text {
+        font-size: 0.9rem;
+        line-height: 1.6;
+        white-space: normal;
+        animation: none;
+      }
+      .about-section__buttons .btn {
+        padding: 10px 20px;
+        font-size: 0.9rem;
+        width: 100%;
+        margin-right: 0;
+      }
+      .about-section__buttons .btn:first-child {
+        margin-bottom: 15px;
+      }
+      .about-section__image img {
+        width: 100%;
+        height: auto;
+        aspect-ratio: 4/3;
+        margin: 20px auto;
+        opacity: 0;
+        animation: about-section__fadeInImage 1s ease-in-out forwards;
+      }
+      .about-content p {
+        font-size: 0.95rem;
+        line-height: 1.6;
+      }
+      .service-card {
+        padding: 20px 15px;
+      }
+      .service-title {
+        font-size: 1rem;
+      }
+      .service-card p {
+        font-size: 0.85rem;
+      }
+      .services-grid {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 1rem;
+      }
+    }
+
+    @media (max-width: 576px) {
+      .hero-content {
+        padding: 10px;
+      }
+      .hero-headline {
+        font-size: 1.6rem;
+      }
+      .hero-description {
+        font-size: 0.85rem;
+        line-height: 1.5;
+      }
+      .scroll-indicator {
+        bottom: 15px;
+      }
+      .about-section__heading {
+        font-size: 1.8rem;
+      }
+      .about-section__text {
+        font-size: 0.85rem;
+      }
+      .about-section__buttons .btn {
+        padding: 8px 15px;
+        font-size: 0.8rem;
+      }
+      .lu-image-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .newsletter-box input {
+        width: 100%;
+        border-radius: 3px 3px 0 0;
+        margin-bottom: 10px;
+      }
+      .newsletter-box button {
+        width: 100%;
+        border-radius: 0 0 3px 3px;
+      }
+    }
+
+    @keyframes about-section__fadeInImage {
+      0% { opacity: 0; transform: scale(0.95); }
+      100% { opacity: 1; transform: scale(1); }
+    }
+  </style>
+</head>
+<body>
+  <nav class="navbar fixed-top px-4 py-3 justify-content-between align-items-center">
+    <div class="logo fw-bold fs-4 text-success">K Green Homes</div>
+    <div class="hamburger" id="hamburger">
+      <span></span>
+      <span></span>
+      <span></span>
+    </div>
+  </nav>
+<div class="overlay" id="overlay">
+    <div class="menu-item" style="background-color: #555;"><a href="index.html">HOME</a></div>
+    <div class="menu-item" style="background-color: #b3432c;"><a href="project.html">OUR PROJECTS </a></div>
+    <div class="menu-item" style="background-color: #1f244e;"><a href="about.html">ABOUT US</a></div>
+    <div class="menu-item" style="background-color: #487c6a;"><a href="contact.html">CONTACT US</a></div>
+    <div class="menu-item" style="background-color: #9c7b45;"><a href="services.html">SERVICES</a></div>
+  </div>
+
+  <section class="hero-section" aria-labelledby="hero-headline">
+    <div class="hero-content">
+      <h1 class="hero-headline" id="hero-headline">ABOUT US</h1>
+      <p class="hero-description">
+        “We are passionate about bringing nature into your home with our premium plants.”
+      </p>
+    </div>
+    <div class="scroll-indicator">
+      <span></span>
+    </div>
+  </section>
+
+  <section class="about-section" id="about">
+    <div class="container about-section__container">
+      <div class="row align-items-center">
+        <div class="col-lg-6 col-md-12">
+          <div class="about-section__card">
+            <h2 class="about-section__heading">About K Green Homes</h2>
+            <p class="about-section__text" data-animate>
+              Welcome to K Green Homes, where greenery meets quality. We are a dedicated team committed to enhancing your living spaces with beautiful, healthy plants. Our offerings are tailored to bring nature closer to you, providing a wide range of indoor and outdoor plants along with expert care advice.
+            </p>
+            <div class="about-section__buttons">
+              <a href="tel:6005450615" class="btn about-section__btn-call-us">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2" class="about-section__icon">
+                  <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>
+                </svg>
+                Call Us
+              </a>
+              <a href="https://wa.me/qr/WEEU7EQMUOM4G1" class="btn about-section__btn-whatsapp">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2" class="about-section__icon">
+                  <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/>
+                </svg>
+                WhatsApp Us
+              </a>
+            </div>
+          </div>
+        </div>
+        <div class="col-lg-6 col-md-12 about-section__image" data-animate>
+          <img src="https://i.ibb.co/tpDcX6sY/Whats-App-Image-2025-09-15-at-20-08-22-a231d1eb.jpg" alt="K Green Homes Plants">
+        </div>
+      </div>
+      <div class="about-section__progress d-md-block">
+        <div class="about-section__progress-bar"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="about-section">
+    <div class="container">
+      <div class="row mb-5 align-items-center">
+        <div class="col-lg-6">
+          <h1 class="section-title typing-text" id="typing-headline"></h1>
+          <p class="section-subtitle">Transforming spaces with vibrant, sustainable greenery</p>
+          <div class="about-content">
+            <p class="stagger-fade">K Green Homes is your trusted source for premium plants, dedicated to bringing the beauty of nature into every home and garden.</p>
+            <p class="stagger-fade">With a passion for sustainability and quality, we offer plants and care solutions that thrive in any environment, enhancing your living spaces.</p>
+          </div>
+        </div>
+        <div class="col-lg-6">
+          <div class="row g-4 services-grid">
+            <div class="col-md-6">
+              <div class="service-card stagger-fade">
+                <img src="https://images.pexels.com/photos/4505171/pexels-photo-4505171.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=1" alt="Indoor Plants" class="service-image">
+                <h4 class="service-title">Indoor Plants</h4>
+                <p>Low-maintenance plants to brighten your home interiors.</p>
+              </div>
+            </div>
+            <div class="col-md-6">
+              <div class="service-card stagger-fade">
+                <img src="https://images.pexels.com/photos/4505171/pexels-photo-4505171.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=1" alt="Outdoor Plants" class="service-image">
+                <h4 class="service-title">Outdoor Plants</h4>
+                <p>Hardy plants for vibrant gardens and landscapes.</p>
+              </div>
+            </div>
+            <div class="col-md-6">
+              <div class="service-card stagger-fade">
+                <img src="https://images.pexels.com/photos/4505171/pexels-photo-4505171.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=1" alt="Plant Care Services" class="service-image">
+                <h4 class="service-title">Plant Care Services</h4>
+                <p>Expert advice and maintenance for thriving plants.</p>
+              </div>
+            </div>
+            <div class="col-md-6">
+              <div class="service-card stagger-fade">
+                <img src="https://images.pexels.com/photos/4505171/pexels-photo-4505171.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=1" alt="Custom Plant Designs" class="service-image">
+                <h4 class="service-title">Custom Plant Designs</h4>
+                <p>Personalized plant arrangements for unique spaces.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="row my-5 text-center">
+        <div class="col-md-3 col-6">
+          <div class="counter-item stagger-fade">
+            <h3 class="counter-value" data-target="10">0</h3>
+            <p>Years of Expertise</p>
+          </div>
+        </div>
+        <div class="col-md-3 col-6">
+          <div class="counter-item stagger-fade">
+            <h3 class="counter-value" data-target="300">0</h3>
+            <p>Happy Customers</p>
+          </div>
+        </div>
+        <div class="col-md-3 col-6">
+          <div class="counter-item stagger-fade">
+            <h3 class="counter-value" data-target="500">0</h3>
+            <p>Plants Delivered</p>
+          </div>
+        </div>
+        <div class="col-md-3 col-6">
+          <div class="counter-item stagger-fade">
+            <h3 class="counter-value" data-target="95">0</h3>
+            <p>% Satisfaction Rate</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="row mt-5">
+        <div class="col-lg-12">
+          <div class="vision-box stagger-fade">
+            <h3>Our Vision & Values</h3>
+            <p>We aim to make every space greener with sustainable, high-quality plants and exceptional service.</p>
+            <ul class="values-list">
+              <li><i class="fas fa-gem me-2"></i>Quality in every plant</li>
+              <li><i class="fas fa-lightbulb me-2"></i>Sustainability at our core</li>
+              <li><i class="fas fa-handshake me-2"></i>Customer-first approach</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="row my-5">
+    <div class="col-12">
+      <h3 class="mb-4 text-center">Our Green Journey</h3>
+      <div class="lu-image-grid">
+        <figure class="lu-image-card" aria-label="Indoor plant arrangement">
+          <img
+            loading="lazy"
+            src="https://images.pexels.com/photos/3952048/pexels-photo-3952048.jpeg?auto=compress&cs=tinysrgb&w=800&h=600&fit=crop"
+            alt="Indoor plant arrangement"
+            onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1525498128493-380d1990a112?auto=format&fit=crop&w=800&q=80';"
+          />
+          <figcaption class="lu-overlay"><span>Indoor Greenery</span></figcaption>
+        </figure>
+        <figure class="lu-image-card" aria-label="Outdoor garden setup">
+            <img
+              loading="lazy"
+              src="https://images.pexels.com/photos/1407305/pexels-photo-1407305.jpeg?auto=compress&cs=tinysrgb&w=800&h=600&fit=crop"
+              alt="Outdoor garden setup"
+              onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1585320806297-9794b43e4abd?auto=format&fit=crop&w=800&q=80';"
+            />
+            <figcaption class="lu-overlay"><span>Garden Bliss</span></figcaption>
+          </figure>
+          
+        <figure class="lu-image-card" aria-label="Plant care workshop">
+          <img
+            loading="lazy"
+            src="https://images.pexels.com/photos/4505171/pexels-photo-4505171.jpeg?auto=compress&cs=tinysrgb&w=800&h=600&fit=crop"
+            alt="Plant care workshop"
+            onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1518531933037-91b2f5f229cc?auto=format&fit=crop&w=800&q=80';"
+          />
+          <figcaption class="lu-overlay"><span>Plant Care Tips</span></figcaption>
+        </figure>
+        <figure class="lu-image-card" aria-label="Custom plant designs">
+            <img
+              loading="lazy"
+              src="https://images.pexels.com/photos/3076899/pexels-photo-3076899.jpeg?auto=compress&cs=tinysrgb&w=800&h=600&fit=crop"
+              alt="Custom plant designs"
+              onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1512428813834-c177b21b8e66?auto=format&fit=crop&w=800&q=80';"
+            />
+            <figcaption class="lu-overlay"><span>Custom Designs</span></figcaption>
+          </figure>
+          
+        <figure class="lu-image-card" aria-label="Sustainable plant nursery">
+          <img
+            loading="lazy"
+            src="https://images.pexels.com/photos/2902979/pexels-photo-2902979.jpeg?auto=compress&cs=tinysrgb&w=800&h=600&fit=crop"
+            alt="Sustainable plant nursery"
+            onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1525498128493-380d1990a112?auto=format&fit=crop&w=800&q=80';"
+          />
+          <figcaption class="lu-overlay"><span>Sustainable Nursery</span></figcaption>
+        </figure>
+        <figure class="lu-image-card" aria-label="Plant delivery service">
+          <img
+            loading="lazy"
+            src="https://images.pexels.com/photos/3952034/pexels-photo-3952034.jpeg?auto=compress&cs=tinysrgb&w=800&h=600&fit=crop"
+            alt="Plant delivery service"
+            onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1593693397690-362cb9666fc2?auto=format&fit=crop&w=800&q=80';"
+          />
+          <figcaption class="lu-overlay"><span>Plant Delivery</span></figcaption>
+        </figure>
+      </div>
+    </div>
+  </div>
+
+  
+  
+
+   <!-- Portfolio Section -->
+  <section class="portfolio-section">
+    <h1>Our Portfolio</h1>
+    <div class="portfolio-grid">
+      <div class="portfolio-item">
+        <img src="https://images.pexels.com/photos/1353938/pexels-photo-1353938.jpeg" alt="Indoor Plant Collection" loading="lazy">
+        <div class="portfolio-strip">
+          <h3>Indoor Plant Collection</h3>
+          <button class="view-details" data-title="Indoor Plant Collection" data-desc="A curated selection of indoor plants with user-friendly care guides and aesthetic packaging." data-img="https://images.pexels.com/photos/1353938/pexels-photo-1353938.jpeg">View Details</button>
+        </div>
+      </div>
+      <div class="portfolio-item">
+        <img src="https://images.pexels.com/photos/1005058/pexels-photo-1005058.jpeg" alt="Garden Landscaping" loading="lazy">
+        <div class="portfolio-strip">
+          <h3>Garden Landscaping</h3>
+          <button class="view-details" data-title="Garden Landscaping" data-desc="Custom garden designs featuring vibrant plants and sustainable layouts for stunning outdoor spaces." data-img="https://images.pexels.com/photos/1005058/pexels-photo-1005058.jpeg">View Details</button>
+        </div>
+      </div>
+      <div class="portfolio-item">
+        <img src="https://images.pexels.com/photos/1408221/pexels-photo-1408221.jpeg" alt="Succulent Arrangements" loading="lazy">
+        <div class="portfolio-strip">
+          <h3>Succulent Arrangements</h3>
+          <button class="view-details" data-title="Succulent Arrangements" data-desc="Unique succulent displays with modern pots, perfect for home and office decor." data-img="https://images.pexels.com/photos/1408221/pexels-photo-1408221.jpeg">View Details</button>
+        </div>
+      </div>
+      <div class="portfolio-item">
+        <img src="https://images.pexels.com/photos/1072824/pexels-photo-1072824.jpeg" alt="Outdoor Plant Nursery" loading="lazy">
+        <div class="portfolio-strip">
+          <h3>Outdoor Plant Nursery</h3>
+          <button class="view-details" data-title="Outdoor Plant Nursery" data-desc="A diverse nursery offering hardy outdoor plants with seamless delivery and care instructions." data-img="https://images.pexels.com/photos/1072824/pexels-photo-1072824.jpeg">View Details</button>
+        </div>
+      </div>
+      <div class="portfolio-item">
+        <img src="https://images.pexels.com/photos/1048033/pexels-photo-1048033.jpeg" alt="Plant Care App" loading="lazy">
+        <div class="portfolio-strip">
+          <h3>Plant Care App</h3>
+          <button class="view-details" data-title="Plant Care App" data-desc="An interactive app with plant care tips, watering schedules, and user-friendly dashboards." data-img="https://images.pexels.com/photos/1048033/pexels-photo-1048033.jpeg">View Details</button>
+        </div>
+      </div>
+      <div class="portfolio-item">
+        <img src="https://images.pexels.com/photos/2132227/pexels-photo-2132227.jpeg" alt="Corporate Greenery" loading="lazy">
+        <div class="portfolio-strip">
+          <h3>Corporate Greenery</h3>
+          <button class="view-details" data-title="Corporate Greenery" data-desc="Tailored plant solutions for offices, enhancing workspaces with lush greenery." data-img="https://images.pexels.com/photos/2132227/pexels-photo-2132227.jpeg">View Details</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="lightbox" id="lightbox">
+    <div class="lightbox-content">
+      <span class="close-btn">&times;</span>
+      <img id="lightbox-img" src="" alt="Project Image">
+      <h3 id="lightbox-title"></h3>
+      <p id="lightbox-desc"></p>
+    </div>
+  </div>
+
+
+
+
+  <!-- ========================= -->
+<!--       Portfolio Section -->
+<!-- ========================= -->
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Roboto', sans-serif;
+      line-height: 1.6;
+      background-color: #f8f8f8;
+    }
+
+    .portfolio-section {
+      padding: 60px 20px;
+      max-width: 1200px;
+      margin: 0 auto;
+      text-align: center;
+      animation: fadeIn 1s ease-in-out;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    .portfolio-section h1 {
+      font-size: 36px;
+      color: #003366;
+      margin-bottom: 40px;
+      position: relative;
+    }
+
+    .portfolio-section h1::after {
+      content: '';
+      position: absolute;
+      bottom: -10px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 100px;
+      height: 3px;
+      background: linear-gradient(to right, #003366, #00bfff);
+      transition: width 0.3s ease;
+    }
+
+    .portfolio-section h1:hover::after {
+      width: 200px;
+    }
+
+    .portfolio-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 30px;
+    }
+
+    .portfolio-item {
+      position: relative;
+      overflow: hidden;
+      border: 2px solid #003366;
+      border-radius: 8px;
+      aspect-ratio: 4 / 3;
+      box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .portfolio-item:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
+    }
+
+    .portfolio-item img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      loading: lazy;
+      transition: transform 0.5s ease, filter 0.3s ease;
+    }
+
+    .portfolio-item:hover img {
+      transform: scale(1.05);
+      filter: brightness(1.1);
+    }
+
+    .portfolio-strip {
+      position: absolute;
+      bottom: -100%;
+      left: 0;
+      width: 100%;
+      height: 30%;
+      background: linear-gradient(to top, rgba(0, 0, 0, 0.9), rgba(0, 0, 0, 0.7));
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      color: #fff;
+      padding: 10px;
+      transition: bottom 0.3s ease;
+    }
+
+    .portfolio-item:hover .portfolio-strip,
+    .portfolio-item.active .portfolio-strip {
+      bottom: 0;
+    }
+
+    .portfolio-strip h3 {
+      font-size: 24px;
+      margin-bottom: 8px;
+      font-weight: normal;
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity 0.3s ease, transform 0.3s ease;
+    }
+
+    .portfolio-item:hover .portfolio-strip h3,
+    .portfolio-item.active .portfolio-strip h3 {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .portfolio-strip button {
+      font-size: 16px;
+      padding: 6px 12px;
+      background: #fff;
+      color: #003366;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+      transition: transform 0.3s ease, background 0.3s ease, box-shadow 0.3s ease;
+      opacity: 0;
+      transform: translateY(20px);
+    }
+
+    .portfolio-item:hover .portfolio-strip button,
+    .portfolio-item.active .portfolio-strip button {
+      opacity: 1;
+      transform: translateY(0) scale(1.05);
+      box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+    }
+
+    .portfolio-strip button:hover {
+      background: #00bfff;
+      color: #fff;
+    }
+
+    .lightbox {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0, 0, 0, 0.9);
+      justify-content: center;
+      align-items: center;
+      z-index: 1000;
+      opacity: 0;
+      transition: opacity 0.3s ease;
+    }
+
+    .lightbox.active {
+      display: flex;
+      opacity: 1;
+    }
+
+    .lightbox-content {
+      background: #fff;
+      max-width: 600px;
+      width: 90%;
+      padding: 20px;
+      border-radius: 8px;
+      position: relative;
+      text-align: left;
+      transform: scale(0.8);
+      transition: transform 0.3s ease;
+    }
+
+    .lightbox.active .lightbox-content {
+      transform: scale(1);
+    }
+
+    .lightbox-content img {
+      width: 100%;
+      max-width: 100%;
+      max-height: 400px;
+      height: auto;
+      object-fit: contain;
+      border-radius: 5px;
+      margin-bottom: 15px;
+      box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    }
+
+    .lightbox-content h3 {
+      font-size: 24px;
+      color: #003366;
+      margin-bottom: 10px;
+    }
+
+    .lightbox-content p {
+      font-size: 16px;
+      color: #333;
+      margin-bottom: 20px;
+    }
+
+    .close-btn {
+      position: absolute;
+      top: 10px;
+      right: 15px;
+      font-size: 24px;
+      color: #003366;
+      cursor: pointer;
+      transition: color 0.3s ease;
+    }
+
+    .close-btn:hover {
+      color: #00bfff;
+    }
+
+    /* Tablet screens (769px to 1024px) */
+    @media (min-width: 769px) and (max-width: 1024px) {
+      .portfolio-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 20px;
+      }
+
+      .portfolio-strip {
+        height: 25%;
+        padding: 8px;
+      }
+
+      .portfolio-item:hover .portfolio-strip,
+      .portfolio-item.active .portfolio-strip {
+        height: 30%;
+      }
+
+      .portfolio-strip h3 {
+        font-size: 20px;
+        margin-bottom: 6px;
+      }
+
+      .portfolio-strip button {
+        font-size: 14px;
+        padding: 5px 10px;
+      }
+
+      .portfolio-section h1 {
+        font-size: 32px;
+      }
+
+      .lightbox-content img {
+        max-height: 350px;
+      }
+    }
+
+    /* Mobile screens (≤768px) */
+    @media (max-width: 768px) {
+      .portfolio-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 15px;
+      }
+
+      .portfolio-strip {
+        height: 35%;
+        padding: 8px;
+        bottom: 0; /* Always visible on mobile for better UX */
+      }
+
+      .portfolio-strip h3, .portfolio-strip button {
+        opacity: 1;
+        transform: translateY(0);
+      }
+
+      .portfolio-item.active .portfolio-strip {
+        height: 40%;
+      }
+
+      .portfolio-strip h3 {
+        font-size: 14px;
+        margin-bottom: 6px;
+      }
+
+      .portfolio-strip button {
+        font-size: 12px;
+        padding: 4px 8px;
+      }
+
+      .portfolio-section h1 {
+        font-size: 28px;
+      }
+
+      .portfolio-item img {
+        max-height: 200px;
+      }
+
+      .lightbox-content img {
+        max-height: 250px;
+      }
+
+      .lightbox-content h3 {
+        font-size: 18px;
+      }
+
+      .lightbox-content p {
+        font-size: 14px;
+      }
+    }
+
+    /* Small mobile screens (≤480px) */
+    @media (max-width: 480px) {
+      .portfolio-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 10px;
+      }
+
+      .portfolio-strip {
+        height: 40%;
+        padding: 6px;
+      }
+
+      .portfolio-strip h3 {
+        font-size: 12px;
+        margin-bottom: 4px;
+      }
+
+      .portfolio-strip button {
+        font-size: 10px;
+        padding: 3px 6px;
+      }
+
+      .portfolio-item img {
+        max-height: 150px;
+      }
+
+      .lightbox-content img {
+        max-height: 200px;
+      }
+
+      .lightbox-content h3 {
+        font-size: 16px;
+      }
+
+      .lightbox-content p {
+        font-size: 12px;
+      }
+    }
+  </style>
+
+  <script>
+    const viewDetailsButtons = document.querySelectorAll('.view-details');
+    const lightbox = document.getElementById('lightbox');
+    const lightboxImg = document.getElementById('lightbox-img');
+    const lightboxTitle = document.getElementById('lightbox-title');
+    const lightboxDesc = document.getElementById('lightbox-desc');
+    const closeBtn = document.querySelector('.close-btn');
+    const portfolioItems = document.querySelectorAll('.portfolio-item');
+
+    viewDetailsButtons.forEach(button => {
+      button.addEventListener('click', () => {
+        const title = button.getAttribute('data-title');
+        const desc = button.getAttribute('data-desc');
+        const img = button.getAttribute('data-img');
+
+        lightboxImg.src = img;
+        lightboxTitle.textContent = title;
+        lightboxDesc.textContent = desc;
+        lightbox.style.display = 'flex';
+        setTimeout(() => {
+          lightbox.classList.add('active');
+        }, 10);
+      });
+    });
+
+    closeBtn.addEventListener('click', () => {
+      lightbox.classList.remove('active');
+      setTimeout(() => {
+        lightbox.style.display = 'none';
+      }, 300);
+    });
+
+    lightbox.addEventListener('click', (e) => {
+      if (e.target === lightbox) {
+        lightbox.classList.remove('active');
+        setTimeout(() => {
+          lightbox.style.display = 'none';
+        }, 300);
+      }
+    });
+
+    portfolioItems.forEach(item => {
+      item.addEventListener('touchstart', () => {
+        item.classList.add('active');
+      });
+      item.addEventListener('touchend', () => {
+        setTimeout(() => {
+          item.classList.remove('active');
+        }, 1000);
+      });
+    });
+  </script>
+
+<!-- ========================= -->
+<!--       Testimonial Section -->
+<!-- ========================= -->
+  
+    <style>
+        /* Reset only what's necessary for the testimonials section */
+        .kw-testimonials-container * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+        
+        .kw-testimonials-container {
+            width: 100%;
+            padding: 60px 20px;
+            background: linear-gradient(to right, #003366 0%, #002244 100%);
+            position: relative;
+            overflow: hidden;
+            isolation: isolate; /* Creates a new stacking context */
+        }
+
+        .kw-section-heading {
+            text-align: center;
+            color: white;
+            font-family: 'Playfair Display', serif;
+            font-size: 2.8rem;
+            margin-bottom: 50px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+            position: relative;
+            display: inline-block;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+
+        .kw-section-heading:after {
+            content: '';
+            display: block;
+            width: 80px;
+            height: 4px;
+            background: linear-gradient(to right, #D4AF37, #FFD700);
+            margin: 15px auto 0;
+            border-radius: 2px;
+        }
+
+        .kw-testimonials-inner {
+            position: relative;
+            overflow: hidden;
+            border-radius: 15px;
+            margin: 0 auto;
+            max-width: 1000px;
+        }
+
+        .kw-testimonials-track {
+            display: flex;
+            transition: transform 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        }
+
+        .kw-testimonial-card {
+            flex: 0 0 100%;
+            padding: 40px;
+            background: rgba(255, 255, 255, 0.08);
+            border-radius: 15px;
+            backdrop-filter: blur(12px);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            min-height: 380px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            position: relative;
+            overflow: hidden;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .kw-testimonial-card:before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background: linear-gradient(to right, #D4AF37, #FFD700);
+        }
+
+        .kw-quote-icon {
+            font-size: 2.2rem;
+            color: #D4AF37;
+            margin-bottom: 20px;
+            opacity: 0.8;
+        }
+
+        .kw-testimonial-text {
+            font-style: italic;
+            color: white;
+            line-height: 1.7;
+            margin-bottom: 25px;
+            flex-grow: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 0 15px;
+            font-size: 1.25rem;
+            position: relative;
+            text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.2);
+        }
+
+        .kw-client-info {
+            margin-top: 25px;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .kw-client-name {
+            font-weight: 500;
+            color: white;
+            margin-bottom: 5px;
+            font-size: 1.1rem;
+            letter-spacing: 0.5px;
+        }
+
+        .kw-client-company {
+            color: #D4AF37;
+            font-style: italic;
+            font-size: 0.95rem;
+        }
+
+        .kw-stars {
+            color: #FFD700;
+            margin: 20px 0;
+            font-size: 1.3rem;
+            letter-spacing: 3px;
+        }
+
+        .kw-navigation {
+            display: flex;
+            justify-content: center;
+            margin-top: 40px;
+            align-items: center;
+        }
+
+        .kw-dot {
+            width: 14px;
+            height: 14px;
+            background-color: rgba(255, 255, 255, 0.4);
+            border-radius: 50%;
+            margin: 0 10px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .kw-dot:after {
+            content: '';
+            position: absolute;
+            width: 20px;
+            height: 20px;
+            border: 2px solid transparent;
+            border-radius: 50%;
+            top: -3px;
+            left: -3px;
+            transition: border-color 0.3s;
+        }
+
+        .kw-dot.active {
+            background-color: #FFD700;
+            transform: scale(1.2);
+        }
+
+        .kw-dot.active:after {
+            border-color: rgba(255, 215, 0, 0.5);
+        }
+
+        .kw-arrow {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            background-color: rgba(255, 255, 255, 0.1);
+            color: white;
+            width: 55px;
+            height: 55px;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 1.5rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            z-index: 10;
+            backdrop-filter: blur(5px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .kw-arrow:hover {
+            background-color: rgba(255, 215, 0, 0.2);
+            color: #FFD700;
+            transform: translateY(-50%) scale(1.1);
+        }
+
+        .kw-arrow-left {
+            left: 20px;
+        }
+
+        .kw-arrow-right {
+            right: 20px;
+        }
+
+        .kw-watermark {
+            position: absolute;
+            bottom: 20px;
+            right: 30px;
+            color: rgba(255, 255, 255, 0.03);
+            font-size: 6rem;
+            font-family: 'Playfair Display', serif;
+            font-weight: 700;
+            pointer-events: none;
+            z-index: -1;
+        }
+
+        /* Responsive styles */
+        @media (min-width: 992px) {
+            .kw-testimonial-card {
+                flex: 0 0 50%;
+                padding: 50px;
+            }
+            
+            .kw-testimonial-text {
+                font-size: 20px;
+            }
+            
+            .kw-client-name {
+                font-size: 16px;
+            }
+            
+            .kw-client-company {
+                font-size: 16px;
+            }
+        }
+
+        @media (max-width: 991px) {
+            .kw-testimonials-container {
+                padding: 50px 30px;
+            }
+            
+            .kw-section-heading {
+                font-size: 2.4rem;
+            }
+            
+            .kw-testimonial-card {
+                padding: 35px;
+            }
+            
+            .kw-arrow {
+                width: 45px;
+                height: 45px;
+                font-size: 1.2rem;
+            }
+            
+            .kw-watermark {
+                font-size: 4rem;
+                right: 20px;
+                bottom: 15px;
+            }
+        }
+
+        @media (max-width: 767px) {
+            .kw-testimonials-container {
+                padding: 40px 20px;
+            }
+            
+            .kw-section-heading {
+                font-size: 2rem;
+                margin-bottom: 40px;
+            }
+            
+            .kw-testimonial-text {
+                font-size: 16px;
+            }
+            
+            .kw-client-name {
+                font-size: 14px;
+            }
+            
+            .kw-client-company {
+                font-size: 13px;
+            }
+            
+            .kw-testimonial-card {
+                padding: 30px 25px;
+                min-height: 350px;
+            }
+            
+            .kw-quote-icon {
+                font-size: 1.8rem;
+                margin-bottom: 15px;
+            }
+            
+            .kw-stars {
+                font-size: 1.1rem;
+                margin: 15px 0;
+            }
+            
+            .kw-arrow {
+                width: 40px;
+                height: 40px;
+                font-size: 1.1rem;
+            }
+            
+            .kw-watermark {
+                font-size: 3rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .kw-section-heading {
+                font-size: 1.8rem;
+            }
+            
+            .kw-testimonial-card {
+                padding: 25px 20px;
+                min-height: 320px;
+            }
+            
+            .kw-testimonial-text {
+                font-size: 14px;
+                padding: 0 10px;
+            }
+            
+            .kw-client-name {
+                font-size: 12px;
+            }
+            
+            .kw-client-company {
+                font-size: 11px;
+            }
+            
+            .kw-arrow {
+                width: 35px;
+                height: 35px;
+                font-size: 1rem;
+            }
+            
+            .kw-dot {
+                width: 12px;
+                height: 12px;
+                margin: 0 8px;
+            }
+            
+            .kw-watermark {
+                font-size: 2.2rem;
+                right: 15px;
+                bottom: 10px;
+            }
+        }
+
+        /* Animation for card hover effect */
+        .kw-testimonial-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.3);
+        }
+
+        /* Decorative elements */
+        .kw-testimonials-container:before {
+            content: '';
+            position: absolute;
+            width: 300px;
+            height: 300px;
+            border: 2px solid rgba(255, 215, 0, 0.1);
+            border-radius: 50%;
+            top: -150px;
+            right: -150px;
+            z-index: -1;
+        }
+
+        .kw-testimonials-container:after {
+            content: '';
+            position: absolute;
+            width: 200px;
+            height: 200px;
+            border: 2px solid rgba(255, 215, 0, 0.1);
+            border-radius: 50%;
+            bottom: -100px;
+            left: -100px;
+            z-index: -1;
+        }
+    </style>
+
+    <section class="kw-testimonials-container">
+        <h2 class="kw-section-heading">What Our Clients Say</h2>
+        
+        <div class="kw-testimonials-inner">
+            <div class="kw-testimonials-track">
+                <!-- Testimonial 1 -->
+                <div class="kw-testimonial-card">
+                    <div class="kw-quote-icon"><i class="fas fa-quote-left"></i></div>
+                    <p class="kw-testimonial-text">K Green Homes brought our garden to life with their vibrant plants! Their quality selection and expert guidance have greatly enhanced our outdoor space.</p>
+                    <div class="kw-stars">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                    </div>
+                    <div class="kw-client-info">
+                        <p class="kw-client-name">Sarah Johnson</p>
+                        <p class="kw-client-company">Director, Mountain View Resort</p>
+                    </div>
+                </div>
+                
+                <!-- Testimonial 2 -->
+                <div class="kw-testimonial-card">
+                    <div class="kw-quote-icon"><i class="fas fa-quote-left"></i></div>
+                    <p class="kw-testimonial-text">K Green Homes revolutionized our nursery business. Their diverse plant offerings and exceptional service led to a 200% increase in our customer satisfaction.</p>
+                    <div class="kw-stars">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star-half-alt"></i>
+                    </div>
+                    <div class="kw-client-info">
+                        <p class="kw-client-name">David Chen</p>
+                        <p class="kw-client-company">CEO, Himalayan Crafts</p>
+                    </div>
+                </div>
+                
+                <!-- Testimonial 3 -->
+                <div class="kw-testimonial-card">
+                    <div class="kw-quote-icon"><i class="fas fa-quote-left"></i></div>
+                    <p class="kw-testimonial-text">K Green Homes delivered beyond our expectations with top-quality plants. Their products have significantly boosted our stores appeal and sales.</p>
+                    <div class="kw-stars">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                    </div>
+                    <div class="kw-client-info">
+                        <p class="kw-client-name">Amina Khan</p>
+                        <p class="kw-client-company">Owner, Kashmir Art Gallery</p>
+                    </div>
+                </div>
+                
+                <!-- Testimonial 4 -->
+                <div class="kw-testimonial-card">
+                    <div class="kw-quote-icon"><i class="fas fa-quote-left"></i></div>
+                    <p class="kw-testimonial-text">K Green Homes provided exceptional plants and support. Their reliable service transformed our landscaping projects and delighted our clients.</p>
+                    <div class="kw-stars">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                    </div>
+                    <div class="kw-client-info">
+                        <p class="kw-client-name">Robert Thompson</p>
+                        <p class="kw-client-company">Manager, Valley Adventure Tours</p>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Navigation Arrows -->
+            <div class="kw-arrow kw-arrow-left"><i class="fas fa-chevron-left"></i></div>
+            <div class="kw-arrow kw-arrow-right"><i class="fas fa-chevron-right"></i></div>
+            
+            <!-- Watermark -->
+            <div class="kw-watermark">KW</div>
+        </div>
+        
+        <!-- Navigation Dots -->
+        <div class="kw-navigation">
+            <div class="kw-dot active" data-index="0"></div>
+            <div class="kw-dot" data-index="1"></div>
+            <div class="kw-dot" data-index="2"></div>
+            <div class="kw-dot" data-index="3"></div>
+        </div>
+    </section>
+
+    <script>
+        (function() {
+            // Use more specific class names to avoid conflicts
+            const track = document.querySelector('.kw-testimonials-track');
+            const cards = document.querySelectorAll('.kw-testimonial-card');
+            const dots = document.querySelectorAll('.kw-dot');
+            const arrows = document.querySelectorAll('.kw-arrow');
+            
+            let currentIndex = 0;
+            let autoPlayInterval;
+            let startX = 0;
+            let currentX = 0;
+            let isDragging = false;
+            
+            // Clone the first card and add it to the end for seamless looping
+            if (cards.length > 0) {
+                const firstCardClone = cards[0].cloneNode(true);
+                track.appendChild(firstCardClone);
+            }
+            
+            // Set the initial position
+            updateSlidePosition();
+            
+            // Start autoplay
+            startAutoPlay();
+            
+            // Function to update slide position
+            function updateSlidePosition() {
+                if (cards.length === 0) return;
+                
+                const slideWidth = cards[0].offsetWidth;
+                track.style.transform = `translateX(-${currentIndex * slideWidth}px)`;
+                
+                // Update active dot
+                dots.forEach((dot, index) => {
+                    dot.classList.toggle('active', index === currentIndex % dots.length);
+                });
+            }
+            
+            // Function to move to a specific slide
+            function goToSlide(index) {
+                currentIndex = index;
+                updateSlidePosition();
+            }
+            
+            // Function to move to the next slide
+            function nextSlide() {
+                if (cards.length === 0) return;
+                
+                currentIndex++;
+                updateSlidePosition();
+                
+                // If we're at the cloned first card, reset position without animation
+                if (currentIndex >= cards.length) {
+                    setTimeout(() => {
+                        track.style.transition = 'none';
+                        currentIndex = 0;
+                        updateSlidePosition();
+                        // Force reflow
+                        track.offsetHeight;
+                        track.style.transition = 'transform 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94)';
+                    }, 600);
+                }
+            }
+            
+            // Function to move to the previous slide
+            function prevSlide() {
+                if (cards.length === 0) return;
+                
+                if (currentIndex === 0) {
+                    // Jump to the cloned card at the end without animation
+                    track.style.transition = 'none';
+                    currentIndex = cards.length;
+                    updateSlidePosition();
+                    // Force reflow
+                    track.offsetHeight;
+                    track.style.transition = 'transform 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94)';
+                    
+                    // Then animate back to the last real card
+                    setTimeout(() => {
+                        currentIndex--;
+                        updateSlidePosition();
+                    }, 50);
+                } else {
+                    currentIndex--;
+                    updateSlidePosition();
+                }
+            }
+            
+            // Start autoplay
+            function startAutoPlay() {
+                autoPlayInterval = setInterval(nextSlide, 5000);
+            }
+            
+            // Pause autoplay
+            function pauseAutoPlay() {
+                clearInterval(autoPlayInterval);
+            }
+            
+            // Event listeners for dots
+            dots.forEach(dot => {
+                dot.addEventListener('click', function() {
+                    const index = parseInt(this.getAttribute('data-index'));
+                    goToSlide(index);
+                    pauseAutoPlay();
+                    startAutoPlay();
+                });
+            });
+            
+            // Event listeners for arrows
+            arrows.forEach(arrow => {
+                arrow.addEventListener('click', function() {
+                    if (this.classList.contains('kw-arrow-right')) {
+                        nextSlide();
+                    } else {
+                        prevSlide();
+                    }
+                    pauseAutoPlay();
+                    startAutoPlay();
+                });
+            });
+            
+            // Pause autoplay on hover
+            if (track) {
+                track.addEventListener('mouseenter', pauseAutoPlay);
+                track.addEventListener('mouseleave', startAutoPlay);
+            }
+            
+            // Highlight on hover
+            cards.forEach(card => {
+                card.addEventListener('mouseenter', function() {
+                    this.style.transform = 'translateY(-5px)';
+                    this.style.boxShadow = '0 15px 35px rgba(0, 0, 0, 0.3)';
+                });
+                
+                card.addEventListener('mouseleave', function() {
+                    this.style.transform = 'translateY(0)';
+                    this.style.boxShadow = '0 10px 30px rgba(0, 0, 0, 0.2)';
+                });
+            });
+            
+            // Touch events for mobile
+            if (track) {
+                track.addEventListener('touchstart', handleTouchStart, { passive: true });
+                track.addEventListener('touchmove', handleTouchMove, { passive: true });
+                track.addEventListener('touchend', handleTouchEnd);
+            }
+            
+            function handleTouchStart(e) {
+                startX = e.touches[0].clientX;
+                isDragging = true;
+                pauseAutoPlay();
+                track.style.transition = 'none';
+            }
+            
+            function handleTouchMove(e) {
+                if (!isDragging) return;
+                currentX = e.touches[0].clientX;
+                const diffX = startX - currentX;
+                const slideWidth = cards[0].offsetWidth;
+                track.style.transform = `translateX(-${currentIndex * slideWidth + diffX}px)`;
+            }
+            
+            function handleTouchEnd() {
+                if (!isDragging) return;
+                isDragging = false;
+                track.style.transition = 'transform 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94)';
+                
+                const diffX = startX - currentX;
+                const slideWidth = cards[0].offsetWidth;
+                
+                // If swipe is more than 30% of slide width, change slide
+                if (Math.abs(diffX) > slideWidth * 0.3) {
+                    if (diffX > 0) {
+                        nextSlide();
+                    } else {
+                        prevSlide();
+                    }
+                } else {
+                    // Otherwise, return to current slide
+                    updateSlidePosition();
+                }
+                
+                startAutoPlay();
+            }
+            
+            // Handle window resize
+            window.addEventListener('resize', function() {
+                updateSlidePosition();
+            });
+        })();
+    </script>
+
+    
+<!-- =--------------------- -->
+<!-- =--------------------- -->
+<!-- Footer section -->
+ <!-- =--------------------- -->
+   <!-- =--------------------- --> 
+  
+   
+    <footer>
+        <div class="leaf-decoration leaf-1">
+            <i class="fas fa-leaf"></i>
+        </div>
+        <div class="leaf-decoration leaf-2">
+            <i class="fas fa-leaf"></i>
+        </div>
+        
+        <div class="container footer-content">
+            <div class="row">
+                <div class="col-lg-4 col-md-6 mb-4">
+                    <div class="footer-logo">K <span>Green Homes</span></div>
+                    <p class="footer-desc">Transforming spaces with nature's beauty. Premium interior and exterior plants for homes and offices across the country.</p>
+                    <div class="social-icons">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-pinterest"></i></a>
+                        <a href="#"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+                
+                <div class="col-lg-2 col-md-6 mb-4">
+                    <h4 class="footer-heading">Quick Links</h4>
+                    <ul class="footer-links">
+                        <li><a href="https://www.instagram.com/k.greenhomes?igsh=NW44aTk3M3ltZjM4">Home</a></li>
+                        <li><a href="#">About Us</a></li>
+                        <li><a href="#">Services</a></li>
+                        <li><a href="#">Plants</a></li>
+                        <li><a href="#">Projects</a></li>
+                    </ul>
+                </div>
+                
+                <div class="col-lg-3 col-md-6 mb-4">
+                    <h4 class="footer-heading">Contact Info</h4>
+                    <ul class="contact-info">
+                        <li>
+                            <i class="fas fa-map-marker-alt"></i>
+                            <span>19014, Hyderpora Bye Pass, Srinagar, J&K, India</span>
+                        </li>
+                        <li>
+                            <i class="fas fa-phone"></i>
+                            <span>+91 6005450615</span>
+                        </li>
+                        <li>
+                            <i class="fas fa-envelope"></i>
+                            <span>kgreenhomes26@gmail.com</span>
+                        </li>
+                        <li>
+                            <i class="fas fa-clock"></i>
+                            <span>Mon-Sat: 9AM - 6PM</span>
+                        </li>
+                    </ul>
+                </div>
+                
+                <div class="col-lg-3 col-md-6 mb-4">
+                    <h4 class="footer-heading">Newsletter</h4>
+                    <p class="footer-desc">Subscribe to our newsletter to get updates on our latest plants and offers.</p>
+                    <div class="newsletter-form">
+                        <input type="email" placeholder="Your Email Address">
+                        <button>Subscribe</button>
+                    </div>
+                    
+                    <h4 class="footer-heading" style="margin-top: 30px;">Payment Methods</h4>
+                    <div class="payment-methods">
+                        <i class="fab fa-cc-visa"></i>
+                        <i class="fab fa-cc-mastercard"></i>
+                        <i class="fab fa-cc-paypal"></i>
+                        <i class="fab fa-cc-apple-pay"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="footer-bottom">
+            <div class="container">
+                <p>&copy; 2023 K Green Homes. All Rights Reserved. | Designed with <i class="fas fa-heart" style="color: #4CAF50;"></i></p>
+            </div>
+        </div>
+        
+        <a href="#" class="back-to-top">
+            <i class="fas fa-arrow-up"></i>
+        </a>
+    </footer>
+
+    <script>
+        // Back to top button
+        document.querySelector('.back-to-top').addEventListener('click', function(e) {
+            e.preventDefault();
+            window.scrollTo({
+                top: 0,
+                behavior: 'smooth'
+            });
+        });
+        
+        // Show/hide back to top button based on scroll position
+        window.addEventListener('scroll', function() {
+            const backToTop = document.querySelector('.back-to-top');
+            if (window.scrollY > 300) {
+                backToTop.style.opacity = '1';
+                backToTop.style.visibility = 'visible';
+            } else {
+                backToTop.style.opacity = '0';
+                backToTop.style.visibility = 'hidden';
+            }
+        });
+        
+        // Initialize the back to top button style
+        document.querySelector('.back-to-top').style.opacity = '0';
+        document.querySelector('.back-to-top').style.visibility = 'hidden';
+        document.querySelector('.back-to-top').style.transition = 'all 0.3s ease';
+    </script>
+
+
+
+    <style>
+
+        .content {
+            flex: 1;
+            padding: 40px 20px;
+            text-align: center;
+        }
+        
+        .content h1 {
+            color: #4CAF50;
+            margin-bottom: 20px;
+            font-size: 2.5rem;
+        }
+        
+        .content p {
+            max-width: 800px;
+            margin: 0 auto;
+            line-height: 1.6;
+            color: #ccc;
+        }
+        
+        /* Footer Styles */
+        footer {
+            background-color: #000;
+            color: #fff;
+            padding: 70px 0 20px;
+            border-top: 1px solid #333;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        footer::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background: linear-gradient(90deg, #4CAF50, #8BC34A, #4CAF50);
+            z-index: 1;
+        }
+        
+        .footer-content {
+            position: relative;
+            z-index: 2;
+        }
+        
+        .footer-logo {
+            font-size: 2.2rem;
+            font-weight: 700;
+            margin-bottom: 20px;
+            color: #4CAF50;
+        }
+        
+        .footer-logo span {
+            color: #8BC34A;
+        }
+        
+        .footer-desc {
+            color: #aaa;
+            margin-bottom: 30px;
+            max-width: 400px;
+            line-height: 1.6;
+        }
+        
+        .footer-heading {
+            font-size: 1.2rem;
+            font-weight: 600;
+            margin-bottom: 25px;
+            color: #4CAF50;
+            position: relative;
+            padding-bottom: 10px;
+        }
+        
+        .footer-heading::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 40px;
+            height: 2px;
+            background: #8BC34A;
+        }
+        
+        .footer-links {
+            list-style: none;
+            padding: 0;
+        }
+        
+        .footer-links li {
+            margin-bottom: 12px;
+        }
+        
+        .footer-links a {
+            color: #ccc;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            display: inline-block;
+        }
+        
+        .footer-links a:hover {
+            color: #4CAF50;
+            transform: translateX(5px);
+        }
+        
+        .contact-info {
+            list-style: none;
+            padding: 0;
+            color: #ccc;
+        }
+        
+        .contact-info li {
+            margin-bottom: 15px;
+            display: flex;
+            align-items: flex-start;
+        }
+        
+        .contact-info i {
+            color: #4CAF50;
+            margin-right: 10px;
+            margin-top: 5px;
+        }
+        
+        .social-icons {
+            display: flex;
+            margin-top: 20px;
+        }
+        
+        .social-icons a {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: #222;
+            color: #fff;
+            margin-right: 15px;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .social-icons a::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(45deg, #4CAF50, #8BC34A);
+            opacity: 0;
+            transition: all 0.3s ease;
+            z-index: -1;
+        }
+        
+        .social-icons a:hover::before {
+            opacity: 1;
+        }
+        
+        .social-icons a:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 5px 15px rgba(76, 175, 80, 0.3);
+        }
+        
+        .newsletter-form {
+            position: relative;
+            margin-top: 20px;
+        }
+        
+        .newsletter-form input {
+            width: 100%;
+            padding: 12px 20px;
+            background: #111;
+            border: 1px solid #333;
+            border-radius: 30px;
+            color: #fff;
+            outline: none;
+        }
+        
+        .newsletter-form button {
+            position: absolute;
+            right: 5px;
+            top: 5px;
+            background: #4CAF50;
+            color: #fff;
+            border: none;
+            border-radius: 30px;
+            padding: 7px 20px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .newsletter-form button:hover {
+            background: #3e8e41;
+        }
+        
+        .payment-methods {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 20px;
+        }
+        
+        .payment-methods i {
+            font-size: 2rem;
+            color: #ccc;
+            transition: all 0.3s ease;
+        }
+        
+        .payment-methods i:hover {
+            color: #4CAF50;
+            transform: translateY(-3px);
+        }
+        
+        .footer-bottom {
+            text-align: center;
+            padding-top: 40px;
+            margin-top: 40px;
+            border-top: 1px solid #333;
+            color: #999;
+            font-size: 0.9rem;
+        }
+        
+        .back-to-top {
+            position: absolute;
+            right: 30px;
+            top: -25px;
+            width: 50px;
+            height: 50px;
+            background: #4CAF50;
+            color: #fff;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            box-shadow: 0 0 15px rgba(76, 175, 80, 0.5);
+        }
+        
+        .back-to-top:hover {
+            background: #3e8e41;
+            transform: translateY(-5px);
+        }
+        
+        .leaf-decoration {
+            position: absolute;
+            opacity: 0.1;
+            z-index: 0;
+        }
+        
+        .leaf-1 {
+            top: 20%;
+            left: 5%;
+            font-size: 5rem;
+            color: #4CAF50;
+            transform: rotate(-30deg);
+        }
+        
+        .leaf-2 {
+            bottom: 20%;
+            right: 5%;
+            font-size: 5rem;
+            color: #8BC34A;
+            transform: rotate(20deg);
+        }
+        
+        /* Responsive Styles */
+        @media (max-width: 992px) {
+            .footer-heading {
+                margin-top: 30px;
+            }
+            
+            .social-icons {
+                justify-content: center;
+            }
+            
+            .back-to-top {
+                right: 50%;
+                transform: translateX(50%);
+            }
+        }
+        
+        @media (max-width: 576px) {
+            .footer-logo {
+                font-size: 1.8rem;
+            }
+            
+            .footer-heading {
+                font-size: 1.1rem;
+            }
+            
+            .contact-info li {
+                font-size: 0.9rem;
+            }
+            
+            .footer-bottom {
+                font-size: 0.8rem;
+            }
+        }
+        
+        /* Animation */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .footer-content > div {
+            animation: fadeInUp 0.6s ease forwards;
+        }
+        
+        .footer-content > div:nth-child(1) { animation-delay: 0.1s; }
+        .footer-content > div:nth-child(2) { animation-delay: 0.2s; }
+        .footer-content > div:nth-child(3) { animation-delay: 0.3s; }
+        .footer-content > div:nth-child(4) { animation-delay: 0.4s; }
+
+
+
+    </style>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+  <script>
+    const hamburger = document.getElementById('hamburger'); 
+    const overlay = document.getElementById('overlay');
+    const menuItems = document.querySelectorAll('.menu-item');
+
+    let isOpen = false;
+
+    hamburger.addEventListener('click', () => {
+      isOpen = !isOpen;
+      hamburger.classList.toggle('active');
+      overlay.classList.toggle('active');
+
+      menuItems.forEach((item, index) => {
+        setTimeout(() => {
+          if (isOpen) {
+            item.classList.add('show');
+          } else {
+            item.classList.remove('show');
+          }
+        }, index * 150);
+      });
+    });
+
+    document.addEventListener('DOMContentLoaded', () => {
+      const section = document.querySelector('.about-section');
+      const progressBar = section.querySelector('.about-section__progress-bar');
+      const animatedElements = section.querySelectorAll('[data-animate]');
+
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            if (progressBar) {
+              progressBar.style.width = '100%';
+            }
+            animatedElements.forEach(el => {
+              el.style.opacity = '1';
+              el.style.transform = 'translateY(0)';
+            });
+            observer.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.3 });
+
+      animatedElements.forEach(el => {
+        el.style.opacity = '0';
+        el.style.transform = 'translateY(20px)';
+        el.style.transition = 'opacity 1s ease-in-out, transform 1s ease-in-out';
+      });
+
+      const image = section.querySelector('.about-section__image img');
+      if (image) {
+        window.addEventListener('scroll', () => {
+          const scrollPosition = window.pageYOffset;
+          image.style.transform = `translateY(${scrollPosition * 0.2}px)`;
+        });
+      }
+
+      const text = section.querySelector('.about-section__text');
+      if (text) {
+        text.addEventListener('mouseover', () => {
+          text.style.background = 'linear-gradient(to right, #ffd700, transparent)';
+        });
+        text.addEventListener('mouseout', () => {
+          text.style.background = 'none';
+        });
+      }
+
+      observer.observe(section);
+    });
+
+    const text = "Discover K Green Homes";
+    let i = 0;
+    function type() {
+      if (i < text.length) {
+        document.getElementById("typing-headline").innerHTML += text.charAt(i);
+        i++;
+        setTimeout(type, 80);
+      }
+    }
+    type();
+
+    function animateCounters() {
+      const counters = document.querySelectorAll('.counter-value');
+      counters.forEach(counter => {
+        const target = +counter.dataset.target;
+        let count = 0;
+        const step = target / 100;
+        const update = () => {
+          count += step;
+          if (count < target) {
+            counter.innerText = Math.ceil(count);
+            requestAnimationFrame(update);
+          } else {
+            counter.innerText = target;
+          }
+        };
+        update();
+      });
+    }
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry, index) => {
+        if (entry.isIntersecting) {
+          setTimeout(() => { entry.target.classList.add('visible'); }, index * 150);
+          if (entry.target.classList.contains('counter-item')) animateCounters();
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.2 });
+    document.querySelectorAll('.stagger-fade').forEach(el => observer.observe(el));
+
+    (function() {
+      const isTouch = 'ontouchstart' in window || navigator.maxTouchPoints > 0;
+      if (isTouch) return;
+
+      document.querySelectorAll('.lu-image-card').forEach(card => {
+        const damp = 12;
+        card.addEventListener('mousemove', (e) => {
+          const b = card.getBoundingClientRect();
+          const x = e.clientX - b.left, y = e.clientY - b.top;
+          const rx = ((y / b.height) - 0.5) * -damp;
+          const ry = ((x / b.width) - 0.5) * damp;
+          card.style.transform = `perspective(700px) rotateX(${rx}deg) rotateY(${ry}deg)`;
+        });
+        card.addEventListener('mouseleave', () => {
+          card.style.transform = 'perspective(700px) rotateX(0) rotateY(0)';
+        });
+      });
+    })();
+
+    (function() {
+      const cards = document.querySelectorAll('.lu-image-card');
+      const io = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('lu-visible');
+            io.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.2 });
+      cards.forEach((c, i) => {
+        c.style.transitionDelay = (i * 70) + 'ms';
+        io.observe(c);
+      });
+    })();
+  </script>
+</body>
+</html>

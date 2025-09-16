@@ -1,0 +1,1314 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>K Green Homes - About Us</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+  
+  <style>
+    :root {
+      --light-beige: #f9f7f3;
+    }
+
+    body {
+      margin: 0;
+      font-family: 'Poppins', sans-serif;
+      background: var(--light-beige);
+      color: #4a4a4a;
+      overflow-x: hidden;
+    }
+
+    h1, h2, h3, h4, h5, h6 {
+      font-family: 'Playfair Display', serif;
+    }
+
+    .navbar {
+      z-index: 2000;
+      background: transparent;
+    }
+
+    .navbar .logo {
+      color: white !important;
+    }
+
+    .hamburger {
+      width: 30px;
+      height: 22px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      cursor: pointer;
+      position: relative;
+      z-index: 2100;
+    }
+
+    .hamburger span {
+      height: 3px;
+      width: 100%;
+      background: rgb(255, 255, 255);
+      border-radius: 2px;
+      transition: 0.4s ease;
+    }
+
+    .hamburger.active span:nth-child(1) {
+      transform: rotate(45deg) translateY(9px);
+      background: rgb(255, 255, 255);
+    }
+
+    .hamburger.active span:nth-child(2) {
+      opacity: 0;
+    }
+
+    .hamburger.active span:nth-child(3) {
+      transform: rotate(-45deg) translateY(-9px);
+      background: rgb(255, 255, 255);
+    }
+
+    .overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100vh;
+      z-index: 1000;
+      display: flex;
+      flex-direction: column;
+      transform: translateY(-100%);
+      transition: transform 0.5s ease;
+      pointer-events: none;
+    }
+
+    .overlay.active {
+      transform: translateY(0);
+      pointer-events: auto;
+    }
+
+    .menu-item {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transform: translateY(-100%);
+      transition: transform 0.6s ease;
+    }
+
+    .menu-item a {
+      font-size: 2rem;
+      color: white;
+      text-decoration: none;
+      font-weight: 600;
+      letter-spacing: 2px;
+    }
+
+    .menu-item.show {
+      transform: translateY(0);
+    }
+
+    .hero-section {
+      width: 100%;
+      height: 50vh;
+      position: relative;
+      background: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)),
+          url('https://images.unsplash.com/photo-1416879595882-3373a0480b5b?ixlib=rb-4.0.3&auto=format&fit=crop&w=1470&q=80') center/cover no-repeat;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      color: #ffffff;
+      font-family: 'Poppins', sans-serif;
+      text-align: center;
+      overflow: hidden;
+    }
+
+    .hero-content {
+      max-width: 800px;
+      padding: 20px;
+    }
+
+    .hero-headline {
+      font-size: 3rem;
+      font-weight: 700;
+      letter-spacing: 1px;
+      margin-bottom: 15px;
+      text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.4);
+    }
+
+    .hero-description {
+      font-size: 1.1rem;
+      font-weight: 400;
+      line-height: 1.6;
+      max-width: 600px;
+      margin: 0 auto;
+      text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.3);
+    }
+
+    .scroll-indicator {
+      position: absolute;
+      bottom: 30px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 2;
+    }
+
+    .scroll-indicator span {
+      display: block;
+      width: 22px;
+      height: 38px;
+      border: 2px solid #ffffff;
+      border-radius: 20px;
+      position: relative;
+    }
+
+    .scroll-indicator span::after {
+      content: '';
+      position: absolute;
+      top: 8px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 5px;
+      height: 5px;
+      background: #ffffff;
+      border-radius: 50%;
+      animation: scroll 1.5s infinite;
+    }
+
+    @keyframes scroll {
+      0% { opacity: 0; transform: translate(-50%, 0); }
+      50% { opacity: 1; transform: translate(-50%, 12px); }
+      100% { opacity: 0; transform: translate(-50%, 24px); }
+    }
+
+    .lu-image-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 16px;
+    }
+   
+       .row.my-5 {
+  background: #000;        /* Black background */
+  padding: 40px 20px;      /* Space inside */
+  border-radius: 10px;     /* Optional */
+  margin-top: 0 !important; /* Remove top white strip */
+  margin-bottom: 0 !important;
+  
+}
+
+
+.row.my-5 h3 {
+  color: #fff;             /* White heading text */
+  margin-bottom: 30px;
+}
+
+    .lu-image-card {
+      position: relative;
+      border-radius: 14px;
+      overflow: hidden;
+      cursor: pointer;
+      background: #eee;
+      aspect-ratio: 4 / 3;
+      width: 100%;
+      min-height: 120px;
+      min-width: 120px;
+      transform: perspective(700px) rotateX(0) rotateY(0) translateZ(0);
+      transition: transform .35s ease, box-shadow .35s ease;
+      will-change: transform;
+    }
+
+    .lu-image-card img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform .6s ease, filter .6s ease;
+      filter: saturate(0.95) contrast(1.02);
+    }
+
+    .lu-image-card:hover img {
+      transform: scale(1.06);
+      filter: saturate(1.05) contrast(1.05);
+    }
+
+    .lu-image-card:hover {
+      box-shadow: 0 16px 40px rgba(0,0,0,.16);
+    }
+
+    .lu-overlay {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(180deg, rgba(10,37,64,.08) 0%, rgba(10,37,64,.55) 100%);
+      color: #fff;
+      opacity: 0;
+      transition: opacity .35s ease;
+      padding: 10px;
+      text-align: center;
+    }
+
+    .lu-overlay span {
+      font-weight: 600;
+      letter-spacing: .3px;
+      line-height: 1.2;
+      text-shadow: 0 2px 8px rgba(0,0,0,.35);
+      font-size: 0.9rem;
+    }
+
+    .lu-image-card:hover .lu-overlay {
+      opacity: 1;
+    }
+
+    .lu-image-card {
+      opacity: 0;
+      transform: translateY(16px) perspective(700px) rotateX(0) rotateY(0);
+    }
+
+    .lu-image-card.lu-visible {
+      opacity: 1;
+      transform: translateY(0) perspective(700px) rotateX(0) rotateY(0);
+      transition: opacity .6s ease, transform .6s ease;
+    }
+
+    .kw-contact-container {
+      width: 100%;
+      padding: 60px 20px;
+      background: linear-gradient(135deg, #000000 0%, #000000 100%);
+      font-family: 'Poppins', sans-serif;
+      color: #fff;
+      box-sizing: border-box;
+    }
+
+    .kw-contact-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 60px 40px;
+      background: rgba(36, 32, 32, 0.9);
+      border-radius: 20px;
+      box-shadow: 0 15px 40px rgba(0, 0, 0, 0.4);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .kw-section-heading {
+      text-align: center;
+      color: white;
+      font-size: 2.5rem;
+      margin-bottom: 20px;
+    }
+
+    .kw-section-subheading {
+      text-align: center;
+      color: #e0e0e0;
+      font-size: 1.2rem;
+      margin-bottom: 50px;
+      font-weight: 300;
+    }
+
+    .kw-contact-content {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 40px;
+    }
+
+    .kw-contact-form {
+      flex: 1;
+      min-width: 300px;
+      background: rgba(255, 255, 255, 0.05);
+      padding: 40px;
+      border-radius: 15px;
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .kw-form-group {
+      margin-bottom: 25px;
+    }
+
+    .kw-form-group label {
+      display: block;
+      margin-bottom: 8px;
+      font-size: 1rem;
+      color: #e0e0e0;
+    }
+
+    .kw-form-control {
+      width: 100%;
+      padding: 15px;
+      background: rgba(255, 255, 255, 0.08);
+      border: 2px solid rgba(255, 255, 255, 0.1);
+      border-radius: 8px;
+      color: white;
+      font-size: 1rem;
+      transition: all 0.3s ease;
+    }
+
+    .kw-form-control:focus {
+      outline: none;
+      border-color: #4CAF50;
+      box-shadow: 0 0 0 3px rgba(76, 175, 80, 0.3);
+    }
+
+    textarea.kw-form-control {
+      min-height: 150px;
+      resize: vertical;
+    }
+
+    .kw-error-message {
+      color: #ff6b6b;
+      font-size: 0.85rem;
+      margin-top: 5px;
+      display: none;
+    }
+
+    .kw-submit-btn {
+      background: #4CAF50;
+      color: white;
+      border: none;
+      padding: 16px 40px;
+      border-radius: 8px;
+      font-size: 1.1rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      display: block;
+      width: 100%;
+    }
+
+    .kw-submit-btn:hover {
+      background: #3e8e41;
+      transform: translateY(-2px);
+      box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+    }
+
+    .kw-contact-info {
+      flex: 1;
+      min-width: 300px;
+      background: rgba(255, 255, 255, 0.05);
+      padding: 40px;
+      border-radius: 15px;
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .kw-info-heading {
+      font-size: 1.5rem;
+      margin-bottom: 25px;
+      color: white;
+    }
+
+    .kw-info-heading:after {
+      content: '';
+      display: block;
+      width: 50px;
+      height: 3px;
+      background: #4CAF50;
+      margin-top: 10px;
+      border-radius: 2px;
+    }
+
+    .kw-address, .kw-phone, .kw-email {
+      margin-bottom: 25px;
+      display: flex;
+      align-items: flex-start;
+    }
+
+    .kw-address i, .kw-phone i, .kw-email i {
+      margin-right: 15px;
+      font-size: 1.2rem;
+      color: #4CAF50;
+      margin-top: 3px;
+    }
+
+    .kw-info-text {
+      color: #e0e0e0;
+      line-height: 1.6;
+    }
+
+    .kw-map-container {
+      height: 250px;
+      border-radius: 10px;
+      overflow: hidden;
+      margin-top: 30px;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .kw-map-container iframe {
+      width: 100%;
+      height: 100%;
+      border: none;
+      filter: grayscale(20%) invert(90%) hue-rotate(180deg);
+    }
+
+    footer {
+      background-color: #000;
+      color: #fff;
+      padding: 70px 0 20px;
+      border-top: 1px solid #333;
+      position: relative;
+      overflow: hidden;
+    }
+
+    footer::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 5px;
+      background: linear-gradient(90deg, #4CAF50, #8BC34A, #4CAF50);
+    }
+
+    .footer-logo {
+      font-size: 2.2rem;
+      font-weight: 700;
+      margin-bottom: 20px;
+      color: #4CAF50;
+    }
+
+    .footer-logo span {
+      color: #8BC34A;
+    }
+
+    .footer-desc {
+      color: #aaa;
+      margin-bottom: 30px;
+      max-width: 400px;
+      line-height: 1.6;
+    }
+
+    .footer-heading {
+      font-size: 1.2rem;
+      font-weight: 600;
+      margin-bottom: 25px;
+      color: #4CAF50;
+      position: relative;
+      padding-bottom: 10px;
+    }
+
+    .footer-heading::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 40px;
+      height: 2px;
+      background: #8BC34A;
+    }
+
+    .footer-links {
+      list-style: none;
+      padding: 0;
+    }
+
+    .footer-links li {
+      margin-bottom: 12px;
+    }
+
+    .footer-links a {
+      color: #ccc;
+      text-decoration: none;
+      transition: all 0.3s ease;
+    }
+
+    .footer-links a:hover {
+      color: #4CAF50;
+      transform: translateX(5px);
+    }
+
+    .contact-info {
+      list-style: none;
+      padding: 0;
+      color: #ccc;
+    }
+
+    .contact-info li {
+      margin-bottom: 15px;
+      display: flex;
+      align-items: flex-start;
+    }
+
+    .contact-info i {
+      color: #4CAF50;
+      margin-right: 10px;
+      margin-top: 5px;
+    }
+
+    .social-icons {
+      display: flex;
+      margin-top: 20px;
+    }
+
+    .social-icons a {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: #222;
+      color: #fff;
+      margin-right: 15px;
+      text-decoration: none;
+      transition: all 0.3s ease;
+    }
+
+    .social-icons a:hover {
+      background: linear-gradient(45deg, #4CAF50, #8BC34A);
+      transform: translateY(-5px);
+      box-shadow: 0 5px 15px rgba(76, 175, 80, 0.3);
+    }
+
+    .newsletter-form {
+      position: relative;
+      margin-top: 20px;
+    }
+
+    .newsletter-form input {
+      width: 100%;
+      padding: 12px 20px;
+      background: #111;
+      border: 1px solid #333;
+      border-radius: 30px;
+      color: #fff;
+      outline: none;
+    }
+
+    .newsletter-form button {
+      position: absolute;
+      right: 5px;
+      top: 5px;
+      background: #4CAF50;
+      color: #fff;
+      border: none;
+      border-radius: 30px;
+      padding: 7px 20px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    .newsletter-form button:hover {
+      background: #3e8e41;
+    }
+
+    .payment-methods {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 20px;
+    }
+
+    .payment-methods i {
+      font-size: 2rem;
+      color: #ccc;
+      transition: all 0.3s ease;
+    }
+
+    .payment-methods i:hover {
+      color: #4CAF50;
+      transform: translateY(-3px);
+    }
+
+    .footer-bottom {
+      text-align: center;
+      padding-top: 40px;
+      margin-top: 40px;
+      border-top: 1px solid #333;
+      color: #999;
+      font-size: 0.9rem;
+    }
+
+    .back-to-top {
+      position: fixed;
+      right: 30px;
+      bottom: 30px;
+      width: 50px;
+      height: 50px;
+      background: #4CAF50;
+      color: #fff;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-decoration: none;
+      transition: all 0.3s ease;
+      box-shadow: 0 0 15px rgba(76, 175, 80, 0.5);
+    }
+
+    .back-to-top:hover {
+      background: #3e8e41;
+      transform: translateY(-5px);
+    }
+
+    .leaf-decoration {
+      position: absolute;
+      opacity: 0.1;
+    }
+
+    .leaf-1 {
+      top: 20%;
+      left: 5%;
+      font-size: 5rem;
+      color: #4CAF50;
+      transform: rotate(-30deg);
+    }
+
+    .leaf-2 {
+      bottom: 20%;
+      right: 5%;
+      font-size: 5rem;
+      color: #8BC34A;
+      transform: rotate(20deg);
+    }
+
+    @media (max-width: 1200px) {
+      .lu-image-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+
+    @media (max-width: 992px) {
+      .lu-image-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .hero-content {
+        padding: 10px;
+      }
+      .hero-headline {
+        font-size: 1.6rem;
+      }
+      .hero-description {
+        font-size: 0.85rem;
+        line-height: 1.5;
+      }
+      .scroll-indicator {
+        bottom: 15px;
+      }
+      .kw-contact-inner {
+        padding: 40px 20px;
+      }
+      .kw-section-heading {
+        font-size: 2rem;
+      }
+      .kw-section-subheading {
+        font-size: 1.1rem;
+        margin-bottom: 40px;
+      }
+      .kw-contact-form, .kw-contact-info {
+        padding: 25px;
+      }
+      .kw-form-group label, .kw-info-text {
+        font-size: 0.95rem;
+      }
+      .footer-heading {
+        margin-top: 30px;
+      }
+      .social-icons {
+        justify-content: center;
+      }
+      .back-to-top {
+        right: 50%;
+        transform: translateX(50%);
+      }
+    }
+
+    @media (max-width: 576px) {
+      .lu-image-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .kw-section-heading {
+        font-size: 1.8rem;
+      }
+      .kw-section-subheading {
+        font-size: 1rem;
+      }
+      .kw-contact-form, .kw-contact-info {
+        padding: 20px;
+      }
+      .kw-form-control {
+        padding: 12px;
+        font-size: 0.95rem;
+      }
+      .kw-submit-btn {
+        padding: 14px 30px;
+        font-size: 1rem;
+      }
+      .kw-info-heading {
+        font-size: 1.3rem;
+      }
+      .footer-logo {
+        font-size: 1.8rem;
+      }
+      .footer-heading {
+        font-size: 1.1rem;
+      }
+      .contact-info li {
+        font-size: 0.9rem;
+      }
+      .footer-bottom {
+        font-size: 0.8rem;
+      }
+      .newsletter-form input {
+        border-radius: 30px 30px 0 0;
+        margin-bottom: 10px;
+      }
+      .newsletter-form button {
+        width: 100%;
+        border-radius: 0 0 30px 30px;
+        position: static;
+      }
+    }
+  </style>
+</head>
+<body>
+  <nav class="navbar fixed-top px-4 py-3 justify-content-between align-items-center">
+    <div class="logo fw-bold fs-4 text-success">K Green Homes</div>
+    <div class="hamburger" id="hamburger">
+      <span></span>
+      <span></span>
+      <span></span>
+    </div>
+  </nav>
+
+  <div class="overlay" id="overlay">
+    <div class="menu-item" style="background-color: #555;"><a href="index.html">HOME</a></div>
+    <div class="menu-item" style="background-color: #b3432c;"><a href="project.html">OUR PROJECTS </a></div>
+    <div class="menu-item" style="background-color: #1f244e;"><a href="about.html">ABOUT US</a></div>
+    <div class="menu-item" style="background-color: #487c6a;"><a href="contact.html">CONTACT US</a></div>
+    <div class="menu-item" style="background-color: #9c7b45;"><a href="services.html">SERVICES</a></div>
+  </div>
+
+  <section class="hero-section" aria-labelledby="hero-headline">
+    <div class="hero-content">
+      <h1 class="hero-headline" id="hero-headline">Contact US</h1>
+      <p class="hero-description">
+        “We are passionate about bringing nature into your home with our premium plants.”
+      </p>
+    </div>
+    <div class="scroll-indicator">
+      <span></span>
+    </div>
+  </section>
+  
+
+<!-- ========================= -->
+<!--       Contact Section     -->
+<!-- ========================= -->
+
+
+  <section class="kw-contact-container">
+    <div class="kw-contact-inner">
+      <h2 class="kw-section-heading">Get in Touch</h2>
+      <p class="kw-section-subheading">Reach out to discuss your project. We're here to help!</p>
+      <div class="kw-contact-content">
+        <div class="kw-contact-form">
+          <form id="kw-contactForm">
+            <div class="kw-form-group">
+              <label for="kw-name">Name</label>
+              <input type="text" id="kw-name" class="kw-form-control" placeholder="Your full name">
+              <div class="kw-error-message" id="kw-nameError">Please enter your name</div>
+            </div>
+            <div class="kw-form-group">
+              <label for="kw-email">Email</label>
+              <input type="email" id="kw-email" class="kw-form-control" placeholder="Your email address">
+              <div class="kw-error-message" id="kw-emailError">Please enter a valid email address</div>
+            </div>
+            <div class="kw-form-group">
+              <label for="kw-message">Message</label>
+              <textarea id="kw-message" class="kw-form-control" placeholder="How can we help you?"></textarea>
+              <div class="kw-error-message" id="kw-messageError">Please enter your message</div>
+            </div>
+            <button type="submit" class="kw-submit-btn">Send Message</button>
+          </form>
+        </div>
+        <div class="kw-contact-info">
+          <h3 class="kw-info-heading">Contact Information</h3>
+          <div class="kw-address">
+            <i class="fas fa-map-marker-alt"></i>
+            <div>
+              <h4 class="kw-info-text">Address</h4>
+              <p class="kw-info-text">Hyderpora, Srinagar<br>Jammu & Kashmir, 190014</p>
+            </div>
+          </div>
+          <div class="kw-phone">
+            <i class="fas fa-phone"></i>
+            <div>
+              <h4 class="kw-info-text">Phone</h4>
+              <p class="kw-info-text">+91 9876543210</p>
+            </div>
+          </div>
+          <div class="kw-email">
+            <i class="fas fa-envelope"></i>
+            <div>
+              <h4 class="kw-info-text">Email</h4>
+              <p class="kw-info-text">info@kashmirwebworks.com</p>
+            </div>
+          </div>
+          <div class="kw-map-container">
+            <iframe
+              src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d13219.075071025247!2d74.80930216977538!3d34.05199999999999!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x38e19c7333e4740d%3A0x742a7bd7c6dfb776!2sHyderpora%2C%20Srinagar%2C%20Jammu%20and%20Kashmir%20190014!5e0!3m2!1sen!2sin!4v1719054481358!5m2!1sen!2sin"
+              allowfullscreen
+              loading="lazy"
+              referrerpolicy="no-referrer-when-downgrade">
+            </iframe>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+
+  <div class="row my-5">
+    <div class="col-12">
+      <h3 class="mb-4 text-center">Our Green Journey</h3>
+      <div class="lu-image-grid">
+        <figure class="lu-image-card" aria-label="Indoor plant arrangement">
+          <img
+            loading="lazy"
+            src="https://images.pexels.com/photos/3952048/pexels-photo-3952048.jpeg?auto=compress&cs=tinysrgb&w=800&h=600&fit=crop"
+            alt="Indoor plant arrangement"
+            onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1525498128493-380d1990a112?auto=format&fit=crop&w=800&q=80';"
+          />
+          <figcaption class="lu-overlay"><span>Indoor Greenery</span></figcaption>
+        </figure>
+        <figure class="lu-image-card" aria-label="Outdoor garden setup">
+          <img
+            loading="lazy"
+            src="https://images.pexels.com/photos/1407305/pexels-photo-1407305.jpeg?auto=compress&cs=tinysrgb&w=800&h=600&fit=crop"
+            alt="Outdoor garden setup"
+            onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1585320806297-9794b43e4abd?auto=format&fit=crop&w=800&q=80';"
+          />
+          <figcaption class="lu-overlay"><span>Garden Bliss</span></figcaption>
+        </figure>
+        <figure class="lu-image-card" aria-label="Plant care workshop">
+          <img
+            loading="lazy"
+            src="https://images.pexels.com/photos/4505171/pexels-photo-4505171.jpeg?auto=compress&cs=tinysrgb&w=800&h=600&fit=crop"
+            alt="Plant care workshop"
+            onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1518531933037-91b2f5f229cc?auto=format&fit=crop&w=800&q=80';"
+          />
+          <figcaption class="lu-overlay"><span>Plant Care Tips</span></figcaption>
+        </figure>
+        <figure class="lu-image-card" aria-label="Custom plant designs">
+          <img
+            loading="lazy"
+            src="https://images.pexels.com/photos/3076899/pexels-photo-3076899.jpeg?auto=compress&cs=tinysrgb&w=800&h=600&fit=crop"
+            alt="Custom plant designs"
+            onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1512428813834-c177b21b8e66?auto=format&fit=crop&w=800&q=80';"
+          />
+          <figcaption class="lu-overlay"><span>Custom Designs</span></figcaption>
+        </figure>
+        <figure class="lu-image-card" aria-label="Sustainable plant nursery">
+          <img
+            loading="lazy"
+            src="https://images.pexels.com/photos/2902979/pexels-photo-2902979.jpeg?auto=compress&cs=tinysrgb&w=800&h=600&fit=crop"
+            alt="Sustainable plant nursery"
+            onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1525498128493-380d1990a112?auto=format&fit=crop&w=800&q=80';"
+          />
+          <figcaption class="lu-overlay"><span>Sustainable Nursery</span></figcaption>
+        </figure>
+        <figure class="lu-image-card" aria-label="Plant delivery service">
+          <img
+            loading="lazy"
+            src="https://images.pexels.com/photos/3952034/pexels-photo-3952034.jpeg?auto=compress&cs=tinysrgb&w=800&h=600&fit=crop"
+            alt="Plant delivery service"
+            onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1593693397690-362cb9666fc2?auto=format&fit=crop&w=800&q=80';"
+          />
+          <figcaption class="lu-overlay"><span>Plant Delivery</span></figcaption>
+        </figure>
+      </div>
+    </div>
+  </div>
+
+
+
+    
+
+
+<!-- =--------------------- -->
+<!-- =--------------------- -->
+<!-- About section -->
+ <!-- =--------------------- -->
+   <!-- =--------------------- --> 
+
+
+  <section class="about-section">
+    <div class="about-container">
+      <div class="image-gallery">
+        <div class="image-card"><img src="https://images.pexels.com/photos/1029759/pexels-photo-1029759.jpeg" alt="Indoor Plants"></div>
+        <div class="image-card"><img src="https://images.pexels.com/photos/1648771/pexels-photo-1648771.jpeg" alt="Green Wall"></div>
+        <div class="image-card"><img src="https://images.pexels.com/photos/2711670/pexels-photo-2711670.jpeg" alt="Outdoor Garden"></div>
+      </div>
+      <div class="about-content">
+        <h2 class="welcome-text">Welcome To</h2>
+        <h1 class="about-title">Discover K Green Homes</h1>
+        <p class="about-description">At K Green Homes, we cultivate a lush world of indoor and exterior plants, transforming spaces with nature’s beauty. Our expertise nurtures every leaf, ensuring thriving greenery for your home and garden with sustainable care and elegant designs.</p>
+        <button class="read-more-btn">Explore Our Plants</button>
+      </div>
+    </div>
+  </section>
+
+
+
+
+<style>
+
+
+/* ABOUT section */
+body {
+  margin: 0;
+  font-family: 'Arial', sans-serif;
+}
+
+.about-section {
+  background-color: #000; /* Black background */
+  padding: 60px 20px;
+  color: #fff;
+}
+
+.about-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 30px;
+}
+
+.image-gallery {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+
+.image-card {
+  overflow: hidden;
+  border-radius: 15px;
+  transition: transform 0.4s ease, box-shadow 0.4s ease;
+}
+
+.image-card img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.image-card:hover {
+  transform: translateY(-5px) rotate(2deg); /* Leaf-like upward tilt on hover */
+  box-shadow: 0 0 20px rgba(34, 139, 34, 0.7); /* Forest green glow */
+}
+
+.about-content {
+  padding: 20px;
+}
+
+.welcome-text {
+  color: #d4af37; /* Gold accent */
+  font-size: 1.2rem;
+  margin-bottom: 10px;
+  animation: leafFlutter 1s ease infinite alternate;
+}
+
+.about-title {
+  font-size: 2.5rem;
+  margin: 0 0 20px 0;
+  color: #fff;
+  animation: growStem 1s ease;
+}
+
+.about-description {
+  font-size: 1rem;
+  line-height: 1.6;
+  color: #a9a9a9; /* Dark gray for elegance */
+  margin-bottom: 20px;
+  animation: fadeInLeaves 1.5s ease;
+}
+
+.read-more-btn {
+  background-color: #228b22; /* Forest green */
+  color: #fff;
+  border: none;
+  padding: 10px 20px;
+  border-radius: 25px;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: background-color 0.4s ease, transform 0.4s ease;
+  animation: sproutUp 1.5s ease;
+}
+
+.read-more-btn:hover {
+  background-color: #2e8b57; /* Sea green */
+  transform: translateY(-5px) scale(1.05); /* Plant growth effect */
+}
+
+@media (max-width: 768px) {
+  body {
+    margin: 0;
+    padding: 0;
+  }
+
+  .about-section {
+    padding: 0;
+    margin: 0;
+  }
+
+  .about-container {
+    grid-template-columns: 1fr;
+    text-align: left;
+    padding: 0;
+    margin: 0;
+    width: 100%;
+  }
+
+  .image-gallery {
+    grid-template-columns: 1fr 1fr;
+    gap: 15px;
+    margin: 0;
+    padding: 0;
+  }
+
+  .image-card {
+    height: 200px;
+    margin: 0;
+    padding: 0;
+  }
+
+  .welcome-text {
+    font-size: 1rem;
+    margin: 0 0 0 5px; /* Small left margin */
+    padding: 0;
+  }
+
+  .about-title {
+    font-size: 2rem;
+    margin: 0 0 0 5px; /* Small left margin */
+    padding: 0;
+  }
+
+  .about-description {
+    font-size: 0.9rem;
+    margin: 0 0 0 5px; /* Small left margin */
+    padding: 0;
+  }
+
+  .about-content {
+    padding: 0;
+    margin: 0 0 0 5px; /* Small left margin for the content container */
+  }
+}
+/* Plant-Inspired Animations */
+@keyframes leafFlutter {
+  from { transform: translateY(0); }
+  to { transform: translateY(-10px); }
+}
+
+@keyframes growStem {
+  from { transform: scaleY(0); opacity: 0; }
+  to { transform: scaleY(1); opacity: 1; }
+}
+
+@keyframes fadeInLeaves {
+  from { opacity: 0; transform: scale(0.9); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+@keyframes sproutUp {
+  0% { transform: translateY(20px) scale(0.8); opacity: 0; }
+  50% { transform: translateY(-5px) scale(1.1); opacity: 1; }
+  100% { transform: translateY(0) scale(1); }
+}
+
+
+
+
+    </style>
+
+
+
+  <footer>
+    <div class="leaf-decoration leaf-1">
+      <i class="fas fa-leaf"></i>
+    </div>
+    <div class="leaf-decoration leaf-2">
+      <i class="fas fa-leaf"></i>
+    </div>
+    <div class="container footer-content">
+      <div class="row">
+        <div class="col-lg-4 col-md-6 mb-4">
+          <div class="footer-logo">K <span>Green Homes</span></div>
+          <p class="footer-desc">Transforming spaces with nature's beauty. Premium interior and exterior plants for homes and offices across the country.</p>
+          <div class="social-icons">
+            <a href="#"><i class="fab fa-facebook-f"></i></a>
+            <a href="#"><i class="fab fa-instagram"></i></a>
+            <a href="#"><i class="fab fa-twitter"></i></a>
+            <a href="#"><i class="fab fa-pinterest"></i></a>
+            <a href="#"><i class="fab fa-youtube"></i></a>
+          </div>
+        </div>
+        <div class="col-lg-2 col-md-6 mb-4">
+          <h4 class="footer-heading">Quick Links</h4>
+          <ul class="footer-links">
+            <li><a href="https://www.instagram.com/k.greenhomes?igsh=NW44aTk3M3ltZjM4">Home</a></li>
+            <li><a href="#">About Us</a></li>
+            <li><a href="#">Services</a></li>
+            <li><a href="#">Plants</a></li>
+            <li><a href="#">Projects</a></li>
+          </ul>
+        </div>
+        <div class="col-lg-3 col-md-6 mb-4">
+          <h4 class="footer-heading">Contact Info</h4>
+          <ul class="contact-info">
+            <li>
+              <i class="fas fa-map-marker-alt"></i>
+              <span>19014, Hyderpora Bye Pass, Srinagar, J&K, India</span>
+            </li>
+            <li>
+              <i class="fas fa-phone"></i>
+              <span>+91 6005450615</span>
+            </li>
+            <li>
+              <i class="fas fa-envelope"></i>
+              <span>kgreenhomes26@gmail.com</span>
+            </li>
+            <li>
+              <i class="fas fa-clock"></i>
+              <span>Mon-Sat: 9AM - 6PM</span>
+            </li>
+          </ul>
+        </div>
+        <div class="col-lg-3 col-md-6 mb-4">
+          <h4 class="footer-heading">Newsletter</h4>
+          <p class="footer-desc">Subscribe to our newsletter to get updates on our latest plants and offers.</p>
+          <div class="newsletter-form">
+            <input type="email" placeholder="Your Email Address">
+            <button>Subscribe</button>
+          </div>
+          <h4 class="footer-heading" style="margin-top: 30px;">Payment Methods</h4>
+          <div class="payment-methods">
+            <i class="fab fa-cc-visa"></i>
+            <i class="fab fa-cc-mastercard"></i>
+            <i class="fab fa-cc-paypal"></i>
+            <i class="fab fa-cc-apple-pay"></i>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div class="container">
+        <p>&copy; 2023 K Green Homes. All Rights Reserved. | Designed with <i class="fas fa-heart" style="color: #4CAF50;"></i></p>
+      </div>
+    </div>
+    <a href="#" class="back-to-top">
+      <i class="fas fa-arrow-up"></i>
+    </a>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+  <script>
+    // Hamburger menu
+    const hamburger = document.getElementById('hamburger');
+    const overlay = document.getElementById('overlay');
+    const menuItems = document.querySelectorAll('.menu-item');
+
+    hamburger.addEventListener('click', () => {
+      const isOpen = hamburger.classList.toggle('active');
+      overlay.classList.toggle('active');
+      menuItems.forEach((item, index) => {
+        setTimeout(() => {
+          item.classList.toggle('show', isOpen);
+        }, index * 150);
+      });
+    });
+
+    // Back to top button
+    const backToTop = document.querySelector('.back-to-top');
+    backToTop.style.opacity = '0';
+    backToTop.style.visibility = 'hidden';
+    backToTop.style.transition = 'all 0.3s ease';
+
+    backToTop.addEventListener('click', (e) => {
+      e.preventDefault();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+
+    window.addEventListener('scroll', () => {
+      backToTop.style.opacity = window.scrollY > 300 ? '1' : '0';
+      backToTop.style.visibility = window.scrollY > 300 ? 'visible' : 'hidden';
+    });
+
+    // Contact form validation
+    const contactForm = document.getElementById('kw-contactForm');
+    const nameInput = document.getElementById('kw-name');
+    const emailInput = document.getElementById('kw-email');
+    const messageInput = document.getElementById('kw-message');
+    const nameError = document.getElementById('kw-nameError');
+    const emailError = document.getElementById('kw-emailError');
+    const messageError = document.getElementById('kw-messageError');
+    const submitBtn = document.querySelector('.kw-submit-btn');
+
+    contactForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      let isValid = true;
+
+      if (nameInput.value.trim() === '') {
+        nameError.style.display = 'block';
+        isValid = false;
+      } else {
+        nameError.style.display = 'none';
+      }
+
+      const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+      if (!emailPattern.test(emailInput.value)) {
+        emailError.style.display = 'block';
+        isValid = false;
+      } else {
+        emailError.style.display = 'none';
+      }
+
+      if (messageInput.value.trim() === '') {
+        messageError.style.display = 'block';
+        isValid = false;
+      } else {
+        messageError.style.display = 'none';
+      }
+
+      if (isValid) {
+        alert('Thank you for your message! We will get back to you soon.');
+        contactForm.reset();
+      }
+    });
+
+    nameInput.addEventListener('input', () => {
+      if (nameInput.value.trim() !== '') nameError.style.display = 'none';
+    });
+
+    emailInput.addEventListener('input', () => {
+      const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+      if (emailPattern.test(emailInput.value)) emailError.style.display = 'none';
+    });
+
+    messageInput.addEventListener('input', () => {
+      if (messageInput.value.trim() !== '') messageError.style.display = 'none';
+    });
+
+    // Image grid animation
+    const cards = document.querySelectorAll('.lu-image-card');
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('lu-visible');
+          io.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.2 });
+    cards.forEach((c, i) => {
+      c.style.transitionDelay = (i * 70) + 'ms';
+      io.observe(c);
+    });
+  </script>
+</body>
+</html>

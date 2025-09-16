@@ -1,0 +1,1248 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>K Green Homes - About Us</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --light-beige: #f9f7f3;
+    }
+
+    body {
+      margin: 0;
+      font-family: 'Poppins', sans-serif;
+      background: var(--light-beige);
+      color: #4a4a4a;
+      overflow-x: hidden;
+    }
+
+    h1, h2, h3, h4, h5, h6 {
+      font-family: 'Playfair Display', serif;
+    }
+
+    .navbar {
+      z-index: 2000;
+      background: transparent;
+    }
+
+    .navbar .logo {
+      color: white !important;
+    }
+
+    .hamburger {
+      width: 30px;
+      height: 22px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      cursor: pointer;
+      position: relative;
+      z-index: 2100;
+    }
+
+    .hamburger span {
+      height: 3px;
+      width: 100%;
+      background: rgb(255, 255, 255);
+      border-radius: 2px;
+      transition: transform 0.4s ease, opacity 0.4s ease;
+    }
+
+    .hamburger.active span:nth-child(1) {
+      transform: rotate(45deg) translateY(9px);
+    }
+
+    .hamburger.active span:nth-child(2) {
+      opacity: 0;
+    }
+
+    .hamburger.active span:nth-child(3) {
+      transform: rotate(-45deg) translateY(-9px);
+    }
+
+    .overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100vh;
+      z-index: 1000;
+      display: flex;
+      flex-direction: column;
+      transform: translateY(-100%);
+      transition: transform 0.5s ease;
+      pointer-events: none;
+    }
+
+    .overlay.active {
+      transform: translateY(0);
+      pointer-events: auto;
+    }
+
+    .menu-item {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transform: translateY(-100%);
+      transition: transform 0.6s ease;
+    }
+
+    .menu-item a {
+      font-size: 2rem;
+      color: white;
+      text-decoration: none;
+      font-weight: 600;
+      letter-spacing: 2px;
+    }
+
+    .menu-item.show {
+      transform: translateY(0);
+    }
+
+    .hero-section {
+      width: 100%;
+      height: 50vh;
+      position: relative;
+      background: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)),
+          url('https://images.unsplash.com/photo-1416879595882-3373a0480b5b?ixlib=rb-4.0.3&auto=format&fit=crop&w=1470&q=80') center/cover no-repeat;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      color: #ffffff;
+      font-family: 'Poppins', sans-serif;
+      text-align: center;
+      overflow: hidden;
+    }
+
+    .hero-content {
+      max-width: 800px;
+      padding: 20px;
+    }
+
+    .hero-headline {
+      font-size: 3rem;
+      font-weight: 700;
+      letter-spacing: 1px;
+      margin-bottom: 15px;
+      text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.4);
+    }
+
+    .hero-description {
+      font-size: 1.1rem;
+      font-weight: 400;
+      line-height: 1.6;
+      max-width: 600px;
+      margin: 0 auto;
+      text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.3);
+    }
+
+    .scroll-indicator {
+      position: absolute;
+      bottom: 30px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 2;
+    }
+
+    .scroll-indicator span {
+      display: block;
+      width: 22px;
+      height: 38px;
+      border: 2px solid #ffffff;
+      border-radius: 20px;
+      position: relative;
+    }
+
+    .scroll-indicator span::after {
+      content: '';
+      position: absolute;
+      top: 8px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 5px;
+      height: 5px;
+      background: #ffffff;
+      border-radius: 50%;
+      animation: scroll 1.5s infinite;
+    }
+
+    @keyframes scroll {
+      0% { opacity: 0; transform: translate(-50%, 0); }
+      50% { opacity: 1; transform: translate(-50%, 12px); }
+      100% { opacity: 0; transform: translate(-50%, 24px); }
+    }
+
+    .lu-image-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 16px;
+      padding: 0 15px;
+    }
+    
+     .row.my-5 {
+  background: #000;        /* Black background */
+  padding: 40px 20px;      /* Space inside */
+  border-radius: 10px;     /* Optional */
+  margin-top: 0 !important; /* Remove top white strip */
+  margin-bottom: 0 !important;
+  
+}
+
+
+.row.my-5 h3 {
+  color: #fff;             /* White heading text */
+  margin-bottom: 30px;
+}
+
+    .lu-image-card {
+      position: relative;
+      border-radius: 14px;
+      overflow: hidden;
+      cursor: pointer;
+      background: #eee;
+      aspect-ratio: 4 / 3;
+      width: 100%;
+      min-height: 120px;
+      min-width: 120px;
+      transition: transform 0.35s ease, box-shadow 0.35s ease, opacity 0.6s ease;
+    }
+
+    .lu-image-card img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.6s ease, filter 0.6s ease;
+      filter: saturate(0.95) contrast(1.02);
+    }
+
+    .lu-image-card:hover img {
+      transform: scale(1.06);
+      filter: saturate(1.05) contrast(1.05);
+    }
+
+    .lu-image-card:hover {
+      box-shadow: 0 16px 40px rgba(0,0,0,.16);
+    }
+
+    .lu-overlay {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(180deg, rgba(10,37,64,.08) 0%, rgba(10,37,64,.55) 100%);
+      color: #fff;
+      opacity: 0;
+      transition: opacity 0.35s ease;
+      padding: 10px;
+      text-align: center;
+    }
+
+    .lu-overlay span {
+      font-weight: 600;
+      letter-spacing: 0.3px;
+      line-height: 1.2;
+      text-shadow: 0 2px 8px rgba(0,0,0,0.35);
+      font-size: 0.9rem;
+    }
+
+    .lu-image-card:hover .lu-overlay {
+      opacity: 1;
+    }
+
+    .lu-image-card {
+      opacity: 0;
+      transform: translateY(16px);
+    }
+
+    .lu-image-card.lu-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    footer {
+      background-color: #000;
+      color: #fff;
+      padding: 70px 0 20px;
+      border-top: 1px solid #333;
+      position: relative;
+      overflow: hidden;
+    }
+
+    footer::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 5px;
+      background: linear-gradient(90deg, #4CAF50, #8BC34A, #4CAF50);
+    }
+
+    .footer-logo {
+      font-size: 2.2rem;
+      font-weight: 700;
+      margin-bottom: 20px;
+      color: #4CAF50;
+    }
+
+    .footer-logo span {
+      color: #8BC34A;
+    }
+
+    .footer-desc {
+      color: #aaa;
+      margin-bottom: 30px;
+      max-width: 400px;
+      line-height: 1.6;
+    }
+
+    .footer-heading {
+      font-size: 1.2rem;
+      font-weight: 600;
+      margin-bottom: 25px;
+      color: #4CAF50;
+      position: relative;
+      padding-bottom: 10px;
+    }
+
+    .footer-heading::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 40px;
+      height: 2px;
+      background: #8BC34A;
+    }
+
+    .footer-links {
+      list-style: none;
+      padding: 0;
+    }
+
+    .footer-links li {
+      margin-bottom: 12px;
+    }
+
+    .footer-links a {
+      color: #ccc;
+      text-decoration: none;
+      transition: all 0.3s ease;
+    }
+
+    .footer-links a:hover {
+      color: #4CAF50;
+      transform: translateX(5px);
+    }
+
+    .contact-info {
+      list-style: none;
+      padding: 0;
+      color: #ccc;
+    }
+
+    .contact-info li {
+      margin-bottom: 15px;
+      display: flex;
+      align-items: flex-start;
+    }
+
+    .contact-info i {
+      color: #4CAF50;
+      margin-right: 10px;
+      margin-top: 5px;
+    }
+
+    .social-icons {
+      display: flex;
+      margin-top: 20px;
+    }
+
+    .social-icons a {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: #222;
+      color: #fff;
+      margin-right: 15px;
+      text-decoration: none;
+      transition: all 0.3s ease;
+    }
+
+    .social-icons a:hover {
+      background: linear-gradient(45deg, #4CAF50, #8BC34A);
+      transform: translateY(-5px);
+      box-shadow: 0 5px 15px rgba(76, 175, 80, 0.3);
+    }
+
+    .newsletter-form {
+      position: relative;
+      margin-top: 20px;
+    }
+
+    .newsletter-form input {
+      width: 100%;
+      padding: 12px 20px;
+      background: #111;
+      border: 1px solid #333;
+      border-radius: 30px;
+      color: #fff;
+      outline: none;
+    }
+
+    .newsletter-form button {
+      position: absolute;
+      right: 5px;
+      top: 5px;
+      background: #4CAF50;
+      color: #fff;
+      border: none;
+      border-radius: 30px;
+      padding: 7px 20px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    .newsletter-form button:hover {
+      background: #3e8e41;
+    }
+
+    .payment-methods {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 20px;
+    }
+
+    .payment-methods i {
+      font-size: 2rem;
+      color: #ccc;
+      transition: all 0.3s ease;
+    }
+
+    .payment-methods i:hover {
+      color: #4CAF50;
+      transform: translateY(-3px);
+    }
+
+    .footer-bottom {
+      text-align: center;
+      padding-top: 40px;
+      margin-top: 40px;
+      border-top: 1px solid #333;
+      color: #999;
+      font-size: 0.9rem;
+    }
+
+    .back-to-top {
+      position: fixed;
+      right: 30px;
+      bottom: 30px;
+      width: 50px;
+      height: 50px;
+      background: #4CAF50;
+      color: #fff;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-decoration: none;
+      transition: all 0.3s ease;
+      box-shadow: 0 0 15px rgba(76, 175, 80, 0.5);
+    }
+
+    .back-to-top:hover {
+      background: #3e8e41;
+      transform: translateY(-5px);
+    }
+
+    .leaf-decoration {
+      position: absolute;
+      opacity: 0.1;
+    }
+
+    .leaf-1 {
+      top: 20%;
+      left: 5%;
+      font-size: 5rem;
+      color: #4CAF50;
+      transform: rotate(-30deg);
+    }
+
+    .leaf-2 {
+      bottom: 20%;
+      right: 5%;
+      font-size: 5rem;
+      color: #8BC34A;
+      transform: rotate(20deg);
+    }
+
+    @media (max-width: 1200px) {
+      .lu-image-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+
+    @media (max-width: 992px) {
+      .lu-image-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .hero-content {
+        padding: 10px;
+      }
+      .hero-headline {
+        font-size: 1.6rem;
+      }
+      .hero-description {
+        font-size: 0.85rem;
+        line-height: 1.5;
+      }
+      .scroll-indicator {
+        bottom: 15px;
+      }
+      .footer-heading {
+        margin-top: 30px;
+      }
+      .social-icons {
+        justify-content: center;
+      }
+      .back-to-top {
+        right: 50%;
+        transform: translateX(50%);
+      }
+    }
+
+    @media (max-width: 576px) {
+      .lu-image-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .lu-image-card {
+        min-height: 100px;
+        min-width: 100px;
+      }
+      .lu-overlay span {
+        font-size: 0.8rem;
+      }
+      .footer-logo {
+        font-size: 1.8rem;
+      }
+      .footer-heading {
+        font-size: 1.1rem;
+      }
+      .contact-info li {
+        font-size: 0.9rem;
+      }
+      .footer-bottom {
+        font-size: 0.8rem;
+      }
+      .newsletter-form input {
+        border-radius: 30px 30px 0 0;
+        margin-bottom: 10px;
+      }
+      .newsletter-form button {
+        width: 100%;
+        border-radius: 0 0 30px 30px;
+        position: static;
+      }
+    }
+  </style>
+</head>
+<body>
+  <nav class="navbar fixed-top px-4 py-3 justify-content-between align-items-center">
+    <div class="logo fw-bold fs-4 text-success">K Green Homes</div>
+    <div class="hamburger" id="hamburger">
+      <span></span>
+      <span></span>
+      <span></span>
+    </div>
+  </nav>
+
+  <div class="overlay" id="overlay">
+    <div class="menu-item" style="background-color: #555;"><a href="index.html">HOME</a></div>
+    <div class="menu-item" style="background-color: #b3432c;"><a href="project.html">OUR PROJECTS</a></div>
+    <div class="menu-item" style="background-color: #1f244e;"><a href="about.html">ABOUT US</a></div>
+    <div class="menu-item" style="background-color: #487c6a;"><a href="contact.html">CONTACT US</a></div>
+    <div class="menu-item" style="background-color: #9c7b45;"><a href="services.html">SERVICES</a></div>
+  </div>
+
+  <section class="hero-section" aria-labelledby="hero-headline">
+    <div class="hero-content">
+      <h1 class="hero-headline" id="hero-headline">OUR PROJECTS</h1>
+      <p class="hero-description">
+        “We are passionate about bringing nature into your home with our premium plants.”
+      </p>
+    </div>
+    <div class="scroll-indicator">
+      <span></span>
+    </div>
+  </section>
+
+
+  <!-- Portfolio Section -->
+  <section class="portfolio-section">
+    <h1>Our Portfolio</h1>
+    <div class="portfolio-grid">
+      <div class="portfolio-item">
+        <img src="https://images.pexels.com/photos/1353938/pexels-photo-1353938.jpeg" alt="Indoor Plant Collection" loading="lazy">
+        <div class="portfolio-strip">
+          <h3>Indoor Plant Collection</h3>
+          <button class="view-details" data-title="Indoor Plant Collection" data-desc="A curated selection of indoor plants with user-friendly care guides and aesthetic packaging." data-img="https://images.pexels.com/photos/1353938/pexels-photo-1353938.jpeg">View Details</button>
+        </div>
+      </div>
+      <div class="portfolio-item">
+        <img src="https://images.pexels.com/photos/1005058/pexels-photo-1005058.jpeg" alt="Garden Landscaping" loading="lazy">
+        <div class="portfolio-strip">
+          <h3>Garden Landscaping</h3>
+          <button class="view-details" data-title="Garden Landscaping" data-desc="Custom garden designs featuring vibrant plants and sustainable layouts for stunning outdoor spaces." data-img="https://images.pexels.com/photos/1005058/pexels-photo-1005058.jpeg">View Details</button>
+        </div>
+      </div>
+      <div class="portfolio-item">
+        <img src="https://images.pexels.com/photos/1408221/pexels-photo-1408221.jpeg" alt="Succulent Arrangements" loading="lazy">
+        <div class="portfolio-strip">
+          <h3>Succulent Arrangements</h3>
+          <button class="view-details" data-title="Succulent Arrangements" data-desc="Unique succulent displays with modern pots, perfect for home and office decor." data-img="https://images.pexels.com/photos/1408221/pexels-photo-1408221.jpeg">View Details</button>
+        </div>
+      </div>
+      <div class="portfolio-item">
+        <img src="https://images.pexels.com/photos/1072824/pexels-photo-1072824.jpeg" alt="Outdoor Plant Nursery" loading="lazy">
+        <div class="portfolio-strip">
+          <h3>Outdoor Plant Nursery</h3>
+          <button class="view-details" data-title="Outdoor Plant Nursery" data-desc="A diverse nursery offering hardy outdoor plants with seamless delivery and care instructions." data-img="https://images.pexels.com/photos/1072824/pexels-photo-1072824.jpeg">View Details</button>
+        </div>
+      </div>
+      <div class="portfolio-item">
+        <img src="https://images.pexels.com/photos/1048033/pexels-photo-1048033.jpeg" alt="Plant Care App" loading="lazy">
+        <div class="portfolio-strip">
+          <h3>Plant Care App</h3>
+          <button class="view-details" data-title="Plant Care App" data-desc="An interactive app with plant care tips, watering schedules, and user-friendly dashboards." data-img="https://images.pexels.com/photos/1048033/pexels-photo-1048033.jpeg">View Details</button>
+        </div>
+      </div>
+      <div class="portfolio-item">
+        <img src="https://images.pexels.com/photos/2132227/pexels-photo-2132227.jpeg" alt="Corporate Greenery" loading="lazy">
+        <div class="portfolio-strip">
+          <h3>Corporate Greenery</h3>
+          <button class="view-details" data-title="Corporate Greenery" data-desc="Tailored plant solutions for offices, enhancing workspaces with lush greenery." data-img="https://images.pexels.com/photos/2132227/pexels-photo-2132227.jpeg">View Details</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="lightbox" id="lightbox">
+    <div class="lightbox-content">
+      <span class="close-btn">&times;</span>
+      <img id="lightbox-img" src="" alt="Project Image">
+      <h3 id="lightbox-title"></h3>
+      <p id="lightbox-desc"></p>
+    </div>
+  </div>
+
+  <!-- ========================= -->
+<!--       Portfolio Section     -->
+<!-- ========================= -->
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Roboto', sans-serif;
+      line-height: 1.6;
+      background-color: #f8f8f8;
+    }
+
+    .portfolio-section {
+      padding: 60px 20px;
+      max-width: 1200px;
+      margin: 0 auto;
+      text-align: center;
+      animation: fadeIn 1s ease-in-out;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    .portfolio-section h1 {
+      font-size: 36px;
+      color: #003366;
+      margin-bottom: 40px;
+      position: relative;
+    }
+
+    .portfolio-section h1::after {
+      content: '';
+      position: absolute;
+      bottom: -10px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 100px;
+      height: 3px;
+      background: linear-gradient(to right, #003366, #00bfff);
+      transition: width 0.3s ease;
+    }
+
+    .portfolio-section h1:hover::after {
+      width: 200px;
+    }
+
+    .portfolio-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 30px;
+    }
+
+    .portfolio-item {
+      position: relative;
+      overflow: hidden;
+      border: 2px solid #003366;
+      border-radius: 8px;
+      aspect-ratio: 4 / 3;
+      box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .portfolio-item:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
+    }
+
+    .portfolio-item img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      loading: lazy;
+      transition: transform 0.5s ease, filter 0.3s ease;
+    }
+
+    .portfolio-item:hover img {
+      transform: scale(1.05);
+      filter: brightness(1.1);
+    }
+
+    .portfolio-strip {
+      position: absolute;
+      bottom: -100%;
+      left: 0;
+      width: 100%;
+      height: 30%;
+      background: linear-gradient(to top, rgba(0, 0, 0, 0.9), rgba(0, 0, 0, 0.7));
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      color: #fff;
+      padding: 10px;
+      transition: bottom 0.3s ease;
+    }
+
+    .portfolio-item:hover .portfolio-strip,
+    .portfolio-item.active .portfolio-strip {
+      bottom: 0;
+    }
+
+    .portfolio-strip h3 {
+      font-size: 24px;
+      margin-bottom: 8px;
+      font-weight: normal;
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity 0.3s ease, transform 0.3s ease;
+    }
+
+    .portfolio-item:hover .portfolio-strip h3,
+    .portfolio-item.active .portfolio-strip h3 {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .portfolio-strip button {
+      font-size: 16px;
+      padding: 6px 12px;
+      background: #fff;
+      color: #003366;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+      transition: transform 0.3s ease, background 0.3s ease, box-shadow 0.3s ease;
+      opacity: 0;
+      transform: translateY(20px);
+    }
+
+    .portfolio-item:hover .portfolio-strip button,
+    .portfolio-item.active .portfolio-strip button {
+      opacity: 1;
+      transform: translateY(0) scale(1.05);
+      box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+    }
+
+    .portfolio-strip button:hover {
+      background: #00bfff;
+      color: #fff;
+    }
+
+    .lightbox {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0, 0, 0, 0.9);
+      justify-content: center;
+      align-items: center;
+      z-index: 1000;
+      opacity: 0;
+      transition: opacity 0.3s ease;
+    }
+
+    .lightbox.active {
+      display: flex;
+      opacity: 1;
+    }
+
+    .lightbox-content {
+      background: #fff;
+      max-width: 600px;
+      width: 90%;
+      padding: 20px;
+      border-radius: 8px;
+      position: relative;
+      text-align: left;
+      transform: scale(0.8);
+      transition: transform 0.3s ease;
+    }
+
+    .lightbox.active .lightbox-content {
+      transform: scale(1);
+    }
+
+    .lightbox-content img {
+      width: 100%;
+      max-width: 100%;
+      max-height: 400px;
+      height: auto;
+      object-fit: contain;
+      border-radius: 5px;
+      margin-bottom: 15px;
+      box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    }
+
+    .lightbox-content h3 {
+      font-size: 24px;
+      color: #003366;
+      margin-bottom: 10px;
+    }
+
+    .lightbox-content p {
+      font-size: 16px;
+      color: #333;
+      margin-bottom: 20px;
+    }
+
+    .close-btn {
+      position: absolute;
+      top: 10px;
+      right: 15px;
+      font-size: 24px;
+      color: #003366;
+      cursor: pointer;
+      transition: color 0.3s ease;
+    }
+
+    .close-btn:hover {
+      color: #00bfff;
+    }
+
+    /* Tablet screens (769px to 1024px) */
+    @media (min-width: 769px) and (max-width: 1024px) {
+      .portfolio-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 20px;
+      }
+
+      .portfolio-strip {
+        height: 25%;
+        padding: 8px;
+      }
+
+      .portfolio-item:hover .portfolio-strip,
+      .portfolio-item.active .portfolio-strip {
+        height: 30%;
+      }
+
+      .portfolio-strip h3 {
+        font-size: 20px;
+        margin-bottom: 6px;
+      }
+
+      .portfolio-strip button {
+        font-size: 14px;
+        padding: 5px 10px;
+      }
+
+      .portfolio-section h1 {
+        font-size: 32px;
+      }
+
+      .lightbox-content img {
+        max-height: 350px;
+      }
+    }
+
+    /* Mobile screens (≤768px) */
+    @media (max-width: 768px) {
+      .portfolio-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 15px;
+      }
+
+      .portfolio-strip {
+        height: 35%;
+        padding: 8px;
+        bottom: 0; /* Always visible on mobile for better UX */
+      }
+
+      .portfolio-strip h3, .portfolio-strip button {
+        opacity: 1;
+        transform: translateY(0);
+      }
+
+      .portfolio-item.active .portfolio-strip {
+        height: 40%;
+      }
+
+      .portfolio-strip h3 {
+        font-size: 14px;
+        margin-bottom: 6px;
+      }
+
+      .portfolio-strip button {
+        font-size: 12px;
+        padding: 4px 8px;
+      }
+
+      .portfolio-section h1 {
+        font-size: 28px;
+      }
+
+      .portfolio-item img {
+        max-height: 200px;
+      }
+
+      .lightbox-content img {
+        max-height: 250px;
+      }
+
+      .lightbox-content h3 {
+        font-size: 18px;
+      }
+
+      .lightbox-content p {
+        font-size: 14px;
+      }
+    }
+
+    /* Small mobile screens (≤480px) */
+    @media (max-width: 480px) {
+      .portfolio-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 10px;
+      }
+
+      .portfolio-strip {
+        height: 40%;
+        padding: 6px;
+      }
+
+      .portfolio-strip h3 {
+        font-size: 12px;
+        margin-bottom: 4px;
+      }
+
+      .portfolio-strip button {
+        font-size: 10px;
+        padding: 3px 6px;
+      }
+
+      .portfolio-item img {
+        max-height: 150px;
+      }
+
+      .lightbox-content img {
+        max-height: 200px;
+      }
+
+      .lightbox-content h3 {
+        font-size: 16px;
+      }
+
+      .lightbox-content p {
+        font-size: 12px;
+      }
+    }
+  </style>
+
+  <script>
+    const viewDetailsButtons = document.querySelectorAll('.view-details');
+    const lightbox = document.getElementById('lightbox');
+    const lightboxImg = document.getElementById('lightbox-img');
+    const lightboxTitle = document.getElementById('lightbox-title');
+    const lightboxDesc = document.getElementById('lightbox-desc');
+    const closeBtn = document.querySelector('.close-btn');
+    const portfolioItems = document.querySelectorAll('.portfolio-item');
+
+    viewDetailsButtons.forEach(button => {
+      button.addEventListener('click', () => {
+        const title = button.getAttribute('data-title');
+        const desc = button.getAttribute('data-desc');
+        const img = button.getAttribute('data-img');
+
+        lightboxImg.src = img;
+        lightboxTitle.textContent = title;
+        lightboxDesc.textContent = desc;
+        lightbox.style.display = 'flex';
+        setTimeout(() => {
+          lightbox.classList.add('active');
+        }, 10);
+      });
+    });
+
+    closeBtn.addEventListener('click', () => {
+      lightbox.classList.remove('active');
+      setTimeout(() => {
+        lightbox.style.display = 'none';
+      }, 300);
+    });
+
+    lightbox.addEventListener('click', (e) => {
+      if (e.target === lightbox) {
+        lightbox.classList.remove('active');
+        setTimeout(() => {
+          lightbox.style.display = 'none';
+        }, 300);
+      }
+    });
+
+    portfolioItems.forEach(item => {
+      item.addEventListener('touchstart', () => {
+        item.classList.add('active');
+      });
+      item.addEventListener('touchend', () => {
+        setTimeout(() => {
+          item.classList.remove('active');
+        }, 1000);
+      });
+    });
+  </script>
+
+  <!-- ========================= -->
+<!--       Gallery Section     -->
+<!-- ========================= -->
+
+  <div class="row my-5">
+    <div class="col-12">
+      <h3 class="mb-4 text-center">Our Green Journey</h3>
+      <div class="lu-image-grid">
+        <figure class="lu-image-card" aria-label="Indoor plant arrangement">
+          <img
+            loading="lazy"
+            src="https://images.pexels.com/photos/3952048/pexels-photo-3952048.jpeg?auto=compress&cs=tinysrgb&w=800&h=600&fit=crop"
+            alt="Indoor plant arrangement"
+            onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1525498128493-380d1990a112?auto=format&fit=crop&w=800&q=80';"
+          />
+          <figcaption class="lu-overlay"><span>Indoor Greenery</span></figcaption>
+        </figure>
+        <figure class="lu-image-card" aria-label="Outdoor garden setup">
+          <img
+            loading="lazy"
+            src="https://images.pexels.com/photos/1407305/pexels-photo-1407305.jpeg?auto=compress&cs=tinysrgb&w=800&h=600&fit=crop"
+            alt="Outdoor garden setup"
+            onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1585320806297-9794b43e4abd?auto=format&fit=crop&w=800&q=80';"
+          />
+          <figcaption class="lu-overlay"><span>Garden Bliss</span></figcaption>
+        </figure>
+        <figure class="lu-image-card" aria-label="Plant care workshop">
+          <img
+            loading="lazy"
+            src="https://images.pexels.com/photos/4505171/pexels-photo-4505171.jpeg?auto=compress&cs=tinysrgb&w=800&h=600&fit=crop"
+            alt="Plant care workshop"
+            onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1518531933037-91b2f5f229cc?auto=format&fit=crop&w=800&q=80';"
+          />
+          <figcaption class="lu-overlay"><span>Plant Care Tips</span></figcaption>
+        </figure>
+        <figure class="lu-image-card" aria-label="Custom plant designs">
+          <img
+            loading="lazy"
+            src="https://images.pexels.com/photos/3076899/pexels-photo-3076899.jpeg?auto=compress&cs=tinysrgb&w=800&h=600&fit=crop"
+            alt="Custom plant designs"
+            onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1512428813834-c177b21b8e66?auto=format&fit=crop&w=800&q=80';"
+          />
+          <figcaption class="lu-overlay"><span>Custom Designs</span></figcaption>
+        </figure>
+        <figure class="lu-image-card" aria-label="Sustainable plant nursery">
+          <img
+            loading="lazy"
+            src="https://images.pexels.com/photos/2902979/pexels-photo-2902979.jpeg?auto=compress&cs=tinysrgb&w=800&h=600&fit=crop"
+            alt="Sustainable plant nursery"
+            onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1525498128493-380d1990a112?auto=format&fit=crop&w=800&q=80';"
+          />
+          <figcaption class="lu-overlay"><span>Sustainable Nursery</span></figcaption>
+        </figure>
+        <figure class="lu-image-card" aria-label="Plant delivery service">
+          <img
+            loading="lazy"
+            src="https://images.pexels.com/photos/3952034/pexels-photo-3952034.jpeg?auto=compress&cs=tinysrgb&w=800&h=600&fit=crop"
+            alt="Plant delivery service"
+            onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1593693397690-362cb9666fc2?auto=format&fit=crop&w=800&q=80';"
+          />
+          <figcaption class="lu-overlay"><span>Plant Delivery</span></figcaption>
+        </figure>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    <div class="leaf-decoration leaf-1">
+      <i class="fas fa-leaf"></i>
+    </div>
+    <div class="leaf-decoration leaf-2">
+      <i class="fas fa-leaf"></i>
+    </div>
+    <div class="container footer-content">
+      <div class="row">
+        <div class="col-lg-4 col-md-6 mb-4">
+          <div class="footer-logo">K <span>Green Homes</span></div>
+          <p class="footer-desc">Transforming spaces with nature's beauty. Premium interior and exterior plants for homes and offices across the country.</p>
+          <div class="social-icons">
+            <a href="#"><i class="fab fa-facebook-f"></i></a>
+            <a href="#"><i class="fab fa-instagram"></i></a>
+            <a href="#"><i class="fab fa-twitter"></i></a>
+            <a href="#"><i class="fab fa-pinterest"></i></a>
+            <a href="#"><i class="fab fa-youtube"></i></a>
+          </div>
+        </div>
+        <div class="col-lg-2 col-md-6 mb-4">
+          <h4 class="footer-heading">Quick Links</h4>
+          <ul class="footer-links">
+            <li><a href="https://www.instagram.com/k.greenhomes?igsh=NW44aTk3M3ltZjM4">Home</a></li>
+            <li><a href="#">About Us</a></li>
+            <li><a href="#">Services</a></li>
+            <li><a href="#">Plants</a></li>
+            <li><a href="#">Projects</a></li>
+          </ul>
+        </div>
+        <div class="col-lg-3 col-md-6 mb-4">
+          <h4 class="footer-heading">Contact Info</h4>
+          <ul class="contact-info">
+            <li>
+              <i class="fas fa-map-marker-alt"></i>
+              <span>19014, Hyderpora Bye Pass, Srinagar, J&K, India</span>
+            </li>
+            <li>
+              <i class="fas fa-phone"></i>
+              <span>+91 6005450615</span>
+            </li>
+            <li>
+              <i class="fas fa-envelope"></i>
+              <span>kgreenhomes26@gmail.com</span>
+            </li>
+            <li>
+              <i class="fas fa-clock"></i>
+              <span>Mon-Sat: 9AM - 6PM</span>
+            </li>
+          </ul>
+        </div>
+        <div class="col-lg-3 col-md-6 mb-4">
+          <h4 class="footer-heading">Newsletter</h4>
+          <p class="footer-desc">Subscribe to our newsletter to get updates on our latest plants and offers.</p>
+          <div class="newsletter-form">
+            <input type="email" placeholder="Your Email Address">
+            <button>Subscribe</button>
+          </div>
+          <h4 class="footer-heading" style="margin-top: 30px;">Payment Methods</h4>
+          <div class="payment-methods">
+            <i class="fab fa-cc-visa"></i>
+            <i class="fab fa-cc-mastercard"></i>
+            <i class="fab fa-cc-paypal"></i>
+            <i class="fab fa-cc-apple-pay"></i>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div class="container">
+        <p>&copy; 2023 K Green Homes. All Rights Reserved. | Designed with <i class="fas fa-heart" style="color: #4CAF50;"></i></p>
+      </div>
+    </div>
+    <a href="#" class="back-to-top">
+      <i class="fas fa-arrow-up"></i>
+    </a>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+  <script>
+    // Hamburger menu
+    const hamburger = document.getElementById('hamburger');
+    const overlay = document.getElementById('overlay');
+    const menuItems = document.querySelectorAll('.menu-item');
+
+    hamburger.addEventListener('click', () => {
+      const isOpen = hamburger.classList.toggle('active');
+      overlay.classList.toggle('active');
+      menuItems.forEach((item, index) => {
+        setTimeout(() => {
+          item.classList.toggle('show', isOpen);
+        }, index * 150);
+      });
+    });
+
+    // Back to top button
+    const backToTop = document.querySelector('.back-to-top');
+    backToTop.style.opacity = '0';
+    backToTop.style.visibility = 'hidden';
+    backToTop.style.transition = 'all 0.3s ease';
+
+    backToTop.addEventListener('click', (e) => {
+      e.preventDefault();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+
+    window.addEventListener('scroll', () => {
+      backToTop.style.opacity = window.scrollY > 300 ? '1' : '0';
+      backToTop.style.visibility = window.scrollY > 300 ? 'visible' : 'hidden';
+    });
+
+    // Image grid animation
+    const cards = document.querySelectorAll('.lu-image-card');
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('lu-visible');
+          io.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.2 });
+
+    cards.forEach((card, index) => {
+      card.style.transitionDelay = `${index * 70}ms`;
+      io.observe(card);
+    });
+  </script>
+</body>
+</html>
